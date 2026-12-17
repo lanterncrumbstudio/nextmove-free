@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXTMOVE — When life gets complicated, know what to do next.</title>
+  <meta name="description" content="NEXTMOVE by Lantern Crumb Studio helps you figure out what to do next when unexpected situations happen — guided questions, personalized action plans, and ready-to-send messages." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF5EC'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23C2882C'/%3E%3Crect x='10' y='21' width='12' height='3' rx='1.5' fill='%232A2622'/%3E%3C/svg%3E" />
+  <style>
+/* =====================================================================
+   NEXTMOVE — Lantern Crumb Studio
+   Design system: warm cream, dark charcoal, muted amber accents
+   ===================================================================== */
+
+:root {
+  --cream:        #FAF5EC;
+  --cream-2:      #F3EADB;
+  --card:         #FFFFFF;
+  --ink:          #2A2622;
+  --ink-soft:     #5B544C;
+  --ink-faint:    #8B8276;
+  --amber:        #C2882C;
+  --amber-deep:   #A5711F;
+  --amber-soft:   #EBD8AE;
+  --amber-wash:   #F7EEDA;
+  --line:         #E7DDCB;
+  --line-strong:  #D8CBB2;
+  --success:      #5C7A52;
+  --danger:       #B0543C;
+  --shadow-sm:    0 1px 2px rgba(42,38,34,.06), 0 2px 8px rgba(42,38,34,.05);
+  --shadow-md:    0 6px 18px rgba(42,38,34,.10), 0 2px 6px rgba(42,38,34,.06);
+  --shadow-lg:    0 18px 48px rgba(42,38,34,.16);
+  --radius:       18px;
+  --radius-sm:    12px;
+  --radius-pill:  999px;
+  --serif:        "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans:         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --maxw:         1040px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--amber-wash), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, #F6EFE0, transparent 55%),
+    var(--cream);
+  background-attachment: fixed;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250,245,236,.86);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-mark { display: inline-flex; }
+.brand-text {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: .14em;
+}
+.header-nav { display: flex; gap: 6px; }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.link-btn:hover { background: var(--cream-2); color: var(--ink); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.18; color: var(--ink); }
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-deep);
+  margin: 0 0 10px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--amber); color: #fff; box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--amber-deep); box-shadow: var(--shadow-md); }
+.btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber-deep); }
+.btn-quiet { background: transparent; color: var(--ink-soft); border-color: transparent; padding: 10px 14px; }
+.btn-quiet:hover { color: var(--ink); background: var(--cream-2); }
+.btn-block { width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 56px 0 26px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  margin: 0 auto 14px;
+  max-width: 16ch;
+}
+.hero .tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 2.4vw, 21px);
+  color: var(--ink-soft);
+  margin: 0 auto 8px;
+  max-width: 42ch;
+}
+.hero .lede {
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin: 0 auto 26px;
+}
+
+/* ---------- How it works ---------- */
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 30px auto 6px;
+  max-width: 860px;
+}
+.how-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.how-card .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--amber-wash); color: var(--amber-deep);
+  font-weight: 700; font-family: var(--serif); margin-bottom: 8px;
+}
+.how-card h3 { font-size: 17px; margin: 0 0 4px; }
+.how-card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.get-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 8px auto 10px; max-width: 920px; }
+.get-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+.get-ic { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amber-wash); color: var(--amber-deep); font-size: 18px; margin-bottom: 8px; }
+.get-card h3 { font-size: 17px; margin: 0 0 4px; }
+.get-card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.example { background: linear-gradient(180deg,#FFFDF8,var(--cream)); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: var(--radius); padding: 22px 24px; margin: 18px auto; max-width: 860px; box-shadow: var(--shadow-sm); }
+.example h3 { font-size: clamp(18px,3vw,22px); margin: 4px 0 8px; }
+.example p { margin: 0; color: var(--ink-soft); }
+.faq { display: grid; gap: 12px; max-width: 860px; margin: 0 auto 10px; }
+.faq-item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.faq-item h4 { font-family: var(--sans); font-size: 15px; margin: 0 0 4px; color: var(--ink); }
+.faq-item p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.mission { background: linear-gradient(180deg,#FFFDF8,var(--cream)); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: var(--radius); padding: 26px 28px; margin: 18px auto; max-width: 860px; box-shadow: var(--shadow-sm); }
+.mission h3 { font-size: clamp(20px,3.2vw,26px); margin: 4px 0 10px; }
+.mission p { margin: 0 0 12px; color: var(--ink-soft); }
+.beliefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.beliefs li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--ink); }
+.beliefs .tk { color: var(--amber-deep); font-weight: 700; flex: none; }
+@media (max-width: 680px) { .get-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Section headings ---------- */
+.section-head { text-align: center; margin: 40px 0 18px; }
+.section-head h2 { font-size: clamp(24px, 4vw, 32px); margin: 0; }
+
+/* ---------- Problem grid ---------- */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.problem-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 18px 18px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform .14s ease, box-shadow .16s ease, border-color .16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: inherit;
+  color: var(--ink);
+}
+.problem-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--amber-soft); }
+.problem-card .pc-emoji { font-size: 30px; line-height: 1; }
+.problem-card .pc-title { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.problem-card .pc-tag { color: var(--ink-soft); font-size: 14px; }
+.problem-card .pc-go { margin-top: 4px; color: var(--amber-deep); font-weight: 600; font-size: 14px; }
+.free-cta { background: linear-gradient(180deg,#FFFDF8,var(--cream)); border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: var(--radius); padding: 28px 30px; margin: 18px auto 50px; max-width: 760px; text-align: center; box-shadow: var(--shadow-md); }
+.free-cta .fc-eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: var(--amber-deep); margin: 0 0 8px; }
+.free-cta h2 { font-size: clamp(22px,3.6vw,28px); margin: 0 0 8px; }
+.free-cta .fc-sub { color: var(--ink-soft); max-width: 56ch; margin: 0 auto 16px; }
+
+/* ---------- Flow (questions) ---------- */
+.flow { max-width: 720px; margin: 28px auto 60px; }
+.progress-wrap { margin-bottom: 18px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-faint); margin-bottom: 7px; }
+.progress-track { height: 8px; background: var(--cream-2); border-radius: var(--radius-pill); overflow: hidden; border: 1px solid var(--line); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--amber-deep)); width: 0%; transition: width .3s ease; }
+
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+.q-card .q-step { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-deep); font-weight: 700; }
+.q-card h2 { font-size: clamp(21px, 3.4vw, 27px); margin: 8px 0 6px; }
+.q-card .q-sub { color: var(--ink-soft); margin: 0 0 18px; }
+.options { display: grid; gap: 11px; }
+.option {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; text-align: left;
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+  font: inherit; color: var(--ink); cursor: pointer;
+  transition: border-color .14s ease, background .14s ease, transform .1s ease;
+}
+.option:hover { border-color: var(--amber); background: var(--amber-wash); }
+.option:active { transform: translateY(1px); }
+.option .dot {
+  flex: none; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--line-strong); background: #fff;
+  transition: border-color .14s ease, background .14s ease;
+}
+.option:hover .dot { border-color: var(--amber); }
+.option.selected { background: var(--amber-wash); border-color: var(--amber); }
+.option.selected .dot { background: var(--amber-deep); border-color: var(--amber-deep); }
+.option.selected .dot::after { content: "\2713"; color: #fff; font-size: 12px; font-weight: 700; }
+.q-ans-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber-deep); margin: 6px 0 6px; }
+.q-answer { width: 100%; min-height: 112px; font: inherit; color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 12px 14px; background: #FFFBF4; resize: vertical; }
+.q-answer:focus { outline: 2px solid var(--amber-soft); border-color: var(--amber); }
+.q-pick-label { font-size: 13.5px; color: var(--ink-faint); margin: 16px 0 8px; }
+.shared { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.shared li { font-size: 14px; color: var(--ink-soft); background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
+.flow-actions { display: flex; justify-content: space-between; margin-top: 18px; gap: 10px; }
+
+/* ---------- Plan result ---------- */
+.plan-wrap { max-width: 820px; margin: 24px auto 70px; }
+.plan-summary {
+  background: linear-gradient(180deg, #FFFDF8, var(--cream));
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 22px;
+}
+.plan-summary .ps-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-deep); font-weight: 700; }
+.plan-summary h1 { font-size: clamp(23px, 4vw, 30px); margin: 6px 0 8px; }
+.plan-summary p { margin: 0; color: var(--ink-soft); }
+
+.plan-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+.plan-section h2 { font-size: 19px; margin: 0 0 14px; display: flex; align-items: center; gap: 9px; }
+.plan-section h2 .ic { color: var(--amber-deep); }
+
+.steps { display: grid; gap: 14px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding-bottom: 4px; }
+.step .step-num {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--ink); color: #fff; font-family: var(--serif); font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.step h3 { font-size: 16px; margin: 4px 0 4px; font-family: var(--sans); font-weight: 700; }
+.step p { margin: 0 0 8px; color: var(--ink-soft); font-size: 14.5px; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checklist li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--ink); }
+.checklist .box {
+  flex: none; width: 19px; height: 19px; border-radius: 6px; border: 2px solid var(--line-strong);
+  background: #fff; cursor: pointer; margin-top: 1px; position: relative; transition: background .12s ease, border-color .12s ease;
+}
+.checklist li.done .box { background: var(--success); border-color: var(--success); }
+.checklist li.done .box::after {
+  content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.checklist li.done span { color: var(--ink-faint); text-decoration: line-through; }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  padding: 7px 14px; font-size: 14px; color: var(--ink);
+}
+.contact-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.contact-row:last-child { border-bottom: none; }
+.contact-row .who { font-weight: 700; min-width: 140px; }
+.contact-row .what { color: var(--ink-soft); font-size: 14.5px; }
+.fallback {
+  background: #FBF1E9; border: 1px solid #EBD2BE; border-radius: var(--radius-sm);
+  padding: 14px 16px; color: #7A4326; font-size: 14.5px;
+}
+.fallback strong { color: var(--danger); }
+
+/* ---------- Comms generator ---------- */
+.comms { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+.tone-tabs { display: inline-flex; background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+.tone-tab {
+  border: none; background: transparent; font: inherit; font-weight: 600; font-size: 14px;
+  padding: 8px 16px; border-radius: var(--radius-pill); cursor: pointer; color: var(--ink-soft);
+  transition: background .14s ease, color .14s ease;
+}
+.tone-tab.active { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); }
+.comms textarea {
+  width: 100%; min-height: 200px; resize: vertical;
+  font: inherit; font-size: 15px; line-height: 1.6;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  padding: 14px 16px; background: #FFFBF4; color: var(--ink);
+}
+.comms textarea:focus { outline: 2px solid var(--amber-soft); border-color: var(--amber); }
+.comms-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ---------- Result actions ---------- */
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 26px; }
+
+/* ---------- Free-tool wizard upgrades ---------- */
+.q-note-label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep);margin:18px 0 6px}
+.q-note{width:100%;min-height:84px;resize:vertical;background:#FFFBF4;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:12px 14px;font:inherit;font-size:14px;color:var(--ink)}
+.q-note:focus{outline:2px solid var(--amber-soft);border-color:var(--amber)}
+
+.block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow-sm)}
+.block-h{font-size:19px;margin:0 0 12px}
+
+/* step timeline */
+.timeline{position:relative;margin:6px 0 0;padding-left:34px;display:flex;flex-direction:column}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line-strong)}
+.tl-item{position:relative;padding:0 0 18px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-34px;top:1px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.tl-label{font-weight:700;color:var(--ink);font-size:14px}
+.tl-text{color:var(--ink-soft);font-size:14.5px;margin-top:2px;line-height:1.45}
+
+/* letters */
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column}
+.letter.selected{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-wash)}
+.ltr-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ltr-badge{font-weight:700;color:var(--amber-deep);font-size:15px;font-family:var(--serif)}
+.ltr-tag{font-size:12px;color:var(--ink-soft)}
+.ltr-body{font-size:14px;color:var(--ink);flex:1;white-space:pre-wrap}
+.ltr-pick{margin-top:12px;align-self:flex-start}
+@media(max-width:720px){.letters{grid-template-columns:1fr}}
+
+/* ---------- Premium upsell (free tool) ---------- */
+.btn-sm{padding:8px 14px;font-size:13px}
+.header-nav .btn-sm{margin-left:2px}
+.plan-teaser{font-size:13.5px;color:var(--amber-deep);background:var(--amber-wash);border:1px solid var(--amber-soft);border-radius:var(--radius-sm);padding:10px 14px;margin:0 0 18px}
+.premium-upsell{background:linear-gradient(180deg,#FFFDF8,var(--cream));border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:var(--radius);padding:24px;margin-top:10px;box-shadow:var(--shadow-md)}
+.premium-upsell .ps-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-deep);font-weight:700;margin:0 0 6px}
+.premium-upsell h2{font-size:clamp(20px,3vw,26px);margin:0 0 8px}
+.pu-sub{color:var(--ink-soft);margin:0 0 14px}
+.pu-benefits{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.pu-benefits li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink)}
+.pu-benefits .tick{color:var(--amber-deep);font-weight:700}
+.pu-toggle{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.pu-opt{flex:1;min-width:160px;text-align:left;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:12px 14px;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:border-color .14s ease,background .14s ease,color .14s ease}
+.pu-opt .pu-save{display:block;font-weight:600;font-size:12px;color:var(--amber-deep);margin-top:2px}
+.pu-opt.active{background:var(--amber-wash);border-color:var(--amber);color:var(--ink)}
+.pu-cta{width:100%;margin-bottom:10px}
+.pu-demo{margin:0;text-align:center}
+@media(max-width:560px){.pu-toggle{flex-direction:column}.pu-opt{width:100%}}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(42,38,34,.46);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 60;
+  animation: fade .18s ease;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  max-width: 540px; width: 100%; max-height: 86vh; overflow: auto; padding: 26px;
+}
+.modal h2 { margin: 0 0 6px; font-size: 22px; }
+.modal p { color: var(--ink-soft); margin: 0 0 12px; }
+.modal .close-row { display: flex; justify-content: flex-end; margin-top: 18px; gap: 10px; }
+.modal .field { display: block; margin: 14px 0 4px; font-weight: 600; font-size: 14px; }
+.modal input[type="text"] {
+  width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); background: #FFFBF4;
+}
+.modal input[type="text"]:focus { outline: 2px solid var(--amber-soft); border-color: var(--amber); }
+.modal .note { font-size: 13px; color: var(--ink-faint); }
+.benefit-list { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; gap: 9px; }
+.price-line { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--amber-deep); margin: -2px 0 12px; }
+.benefit-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.benefit-list .tick { color: var(--success); font-weight: 700; }
+
+/* ---------- Utilities ---------- */
+.center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.hidden { display: none !important; }
+.fade-in { animation: fin .25s ease; }
+@keyframes fin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); background: rgba(243,234,219,.5); margin-top: 30px; }
+.footer-inner { padding: 28px 22px; display: grid; gap: 12px; }
+.footer-brand { display: flex; align-items: baseline; gap: 10px; }
+.footer-brand strong { font-family: var(--serif); letter-spacing: .12em; }
+.footer-brand span { color: var(--ink-faint); font-size: 13px; }
+.disclaimer { color: var(--ink-soft); font-size: 13px; max-width: 70ch; margin: 0; }
+.copyright { color: var(--ink-faint); font-size: 12px; margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .how { grid-template-columns: 1fr; }
+  .header-nav .link-btn { padding: 8px 8px; font-size: 13px; }
+  .header-inner { flex-wrap: wrap; height: auto; padding: 8px 0; gap: 8px; align-items: center; }
+  .brand { flex: 0 0 auto; min-width: 0; }
+  .header-nav { flex-wrap: wrap; justify-content: flex-end; flex: 1 1 auto; }
+  .plan-summary, .plan-section, .comms, .q-card { padding: 18px; }
+}
+@media (max-width: 480px) {
+  .brand-text { font-size: 18px; letter-spacing: .06em; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header, .site-footer, .progress-wrap, .flow-actions,
+  #modal-root, .plan-actions-print, .ltr-pick { display: none !important; }
+  body { background: #fff; }
+  .plan-wrap { max-width: 100%; margin: 0; }
+  .plan-section, .plan-summary, .block { box-shadow: none; break-inside: avoid; }
+  #planView, #lettersView { display: block !important; }
+  .letter:not(.selected) { display: none !important; }
+}
+
+
+  .brand-logo{height:32px;width:auto;display:block}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" id="brandLink" aria-label="NEXTMOVE home">
+        <img class="brand-logo" src="lantern-crumb-logo.png" alt="Lantern Crumb Studio" />
+        <span class="brand-text">NEXTMOVE</span>
+      </a>
+      <nav class="header-nav">
+        <button class="link-btn" id="howItWorksBtn" type="button">How it works</button>
+        <button class="link-btn" id="privacyBtn" type="button">Privacy &amp; disclaimer</button>
+        <button class="btn btn-primary btn-sm" data-action="go-premium" type="button">Go Premium</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>NEXTMOVE</strong>
+      </div>
+      <p class="disclaimer">
+        NEXTMOVE provides general information and suggested steps only. It is not legal, financial,
+        medical, or professional advice, and does not guarantee any outcome. Check the rules that apply
+        to your situation and, where appropriate, consult a qualified professional.
+      </p>
+      <p class="copyright">© <span id="year"></span> Lantern Crumb Studio. Informational use only.</p>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+
+  <script>
+/* =====================================================================
+   NEXTMOVE — Problem definitions & decision trees
+   Lantern Crumb Studio
+   ---------------------------------------------------------------------
+   Each problem has a `start` node and a `nodes` map.
+   Node types:
+     - question : { type, title, question, options:[{label, value, next}] }
+     - plan     : { type, summary, steps:[{title, detail, checklist:[]}],
+                    evidence:[], contacts:[{who, what}], fallback, comms }
+   To add a new category, append an object to NEXTMOVE_PROBLEMS — no other
+   code changes required.
+   ===================================================================== */
+
+const NEXTMOVE_PROBLEMS = [
+  /* ============================ FREE ============================ */
+  {
+    id: "missing_delivery",
+    title: "Missing deliveries",
+    emoji: "📦",
+    tagline: "Track down a package that's lost, late, or delivered to the wrong place.",
+    premium: false,
+    start: "timing",
+    intro: "Most delivery problems are solved by acting in the right order: confirm the facts, check nearby, then contact the right party with clear evidence.",
+    nodes: {
+      timing: {
+        type: "question",
+        title: "Where is your package right now?",
+        question: "Open your tracking. Which situation fits best?",
+        options: [
+          { label: "Tracking says 'delivered' but I never got it", value: "delivered", next: "delivered_when" },
+          { label: "It's late and still showing as in transit", value: "late", next: "late_howlate" },
+          { label: "Left somewhere I didn't choose (porch, neighbor, locker)", value: "misplaced", next: "misplaced_ok" }
+        ]
+      },
+      delivered_when: {
+        type: "question",
+        title: "When was it marked delivered?",
+        question: "Carriers investigate 'not received' reports most reliably within the first few days.",
+        options: [
+          { label: "Today or yesterday", value: "recent", next: "plan_delivered_recent" },
+          { label: "Several days or more ago", value: "old", next: "plan_delivered_old" }
+        ]
+      },
+      late_howlate: {
+        type: "question",
+        title: "How late is it?",
+        question: "This sets how firmly you can ask for action.",
+        options: [
+          { label: "Just a day or two past the estimate", value: "minor", next: "plan_late_minor" },
+          { label: "A week or more late", value: "major", next: "plan_late_major" }
+        ]
+      },
+      misplaced_ok: {
+        type: "question",
+        title: "Is the drop-off place reasonable and safe?",
+        question: "If it was left somewhere sensible, it may simply be a matter of locating it.",
+        options: [
+          { label: "Yes, just not where I expected", value: "ok", next: "plan_misplaced_ok" },
+          { label: "No — it's missing or somewhere unsafe", value: "unsafe", next: "plan_misplaced_missing" }
+        ]
+      },
+
+      plan_delivered_recent: {
+        type: "plan",
+        summary: "Your carrier marked the package delivered very recently, but you don't have it. Move quickly — most carriers have a short window to investigate a 'not received' report.",
+        steps: [
+          { title: "Confirm the delivery details", detail: "Open the tracking page and note the exact date, time, and stated location of delivery.", checklist: ["Screenshot the tracking status", "Note the delivery timestamp", "Verify the delivered-to address is correct"] },
+          { title: "Rule out nearby spots", detail: "Look around your property, ask neighbors, and check shared mail areas or parcel lockers.", checklist: ["Check porch, side door, garage", "Ask neighbors / household", "Check lobby or locker if applicable"] },
+          { title: "Contact the seller first", detail: "The seller is responsible for getting the item to you. Send a clear, polite message with your order number.", checklist: ["Message the seller via the order page", "Include order # and tracking #", "State you did not receive it"] },
+          { title: "Open a carrier trace if needed", detail: "If the seller asks, or doesn't help within 48 hours, request a 'missing mail' or delivery investigation from the carrier.", checklist: ["File a carrier trace / claim", "Provide the delivery address", "Set a follow-up date"] }
+        ],
+        evidence: ["Order number", "Tracking number", "Delivery screenshot / timestamp", "Photos of where it should have arrived"],
+        contacts: [
+          { who: "Seller (primary)", what: "They own the delivery obligation and can reship or refund." },
+          { who: "Shipping carrier", what: "Only if the seller directs you or is unresponsive." }
+        ],
+        fallback: "If the seller won't help and the charge is on a card, request a chargeback / dispute before your card issuer's window closes (often 60–120 days).",
+        comms: {
+          recipient: "the seller",
+          situation: "My order was marked delivered very recently but I never received it.",
+          facts: ["Order number on file", "Tracking shows 'delivered' but the package isn't here"],
+          demand: "Please confirm the delivery details or arrange a replacement or refund."
+        }
+      },
+      plan_delivered_old: {
+        type: "plan",
+        summary: "The package was marked delivered days ago and still isn't with you. Time matters — open a trace and a seller claim together so neither expires.",
+        steps: [
+          { title: "Gather the proof", detail: "Pull the tracking, the delivery timestamp, and confirm the address on file.", checklist: ["Save tracking + timestamp", "Confirm delivery address", "Note who in your household was home"] },
+          { title: "Contact the seller with a clear claim", detail: "State the item was never received and ask for a resolution path.", checklist: ["Send claim via order page", "Keep it factual and polite", "Ask for a reference / ticket number"] },
+          { title: "File a carrier investigation", detail: "Most carriers let the recipient or sender open a trace. Do it now so the window doesn't close.", checklist: ["Open carrier trace", "Upload address proof", "Record the claim ID"] },
+          { title: "Set a hard follow-up date", detail: "If nothing moves in 3–5 business days, escalate to a chargeback.", checklist: ["Mark a calendar reminder", "Note issuer dispute deadline"] }
+        ],
+        evidence: ["Order number", "Tracking number + timestamp", "Proof of address", "Household availability notes"],
+        contacts: [
+          { who: "Seller (primary)", what: "Responsible for fulfilling the order." },
+          { who: "Carrier", what: "Runs the delivery trace." }
+        ],
+        fallback: "If both stall, dispute the charge with your card issuer using the claim and trace IDs as evidence.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order was marked delivered several days ago but I never received it.",
+          facts: ["Order number on file", "Tracking shows delivered, package not received"],
+          demand: "Please open a resolution and confirm next steps, or arrange a replacement or refund."
+        }
+      },
+      plan_late_minor: {
+        type: "plan",
+        summary: "The package is only slightly late. A friendly nudge and a clear deadline usually gets it moving without escalation.",
+        steps: [
+          { title: "Re-check the estimate", detail: "Confirm the original delivery date and whether today is still within the seller's stated window.", checklist: ["Read the delivery estimate", "Check for carrier delay notices"] },
+          { title: "Message for a status update", detail: "Politely ask for the current location and an updated date.", checklist: ["Send a status request", "Include order + tracking #"] },
+          { title: "Set a follow-up", detail: "If it slips past the window, move to a firmer request.", checklist: ["Pick a follow-up date", "Note the seller's reply deadline"] }
+        ],
+        evidence: ["Order number", "Tracking number", "Original delivery estimate"],
+        contacts: [{ who: "Seller or carrier support", what: "Either can clarify current status." }],
+        fallback: "If it passes the promised date with no update, treat it as a missing delivery and follow that path.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order is a little later than the estimated delivery date.",
+          facts: ["Order number on file", "Tracking still in transit", "Original estimate has passed"],
+          demand: "Please share the current status and an updated delivery date."
+        }
+      },
+      plan_late_major: {
+        type: "plan",
+        summary: "The package is well past due. You can reasonably ask for a resolution choice: locate, reship, or refund.",
+        steps: [
+          { title: "Confirm it's truly overdue", detail: "Compare the ship date and promised window to today.", checklist: ["Note ship date", "Note promised window", "Confirm no delay notice explains it"] },
+          { title: "Request a firm resolution", detail: "Ask the seller to locate, reship, or refund — and pick one if they don't.", checklist: ["Send a clear request", "Propose a deadline (e.g., 48h)"] },
+          { title: "Open a carrier trace in parallel", detail: "Don't wait — start the trace so the window stays open.", checklist: ["File carrier trace", "Record claim ID"] }
+        ],
+        evidence: ["Order number", "Tracking number", "Promised delivery window"],
+        contacts: [{ who: "Seller (primary)", what: "Owns the late delivery." }],
+        fallback: "If no resolution by your deadline, dispute the charge with your card issuer.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order is more than a week past its promised delivery window.",
+          facts: ["Order number on file", "Tracking shows no recent movement", "Promised window has long passed"],
+          demand: "Please locate, reship, or refund the order, and confirm by [date]."
+        }
+      },
+      plan_misplaced_ok: {
+        type: "plan",
+        summary: "It was delivered to a reasonable spot you didn't expect. A quick search and a note to the seller usually closes this out.",
+        steps: [
+          { title: "Search the stated location", detail: "Re-read the delivery note and check that exact spot thoroughly.", checklist: ["Re-read the delivery note", "Check locker / neighbor / front desk"] },
+          { title: "Confirm with the sender", detail: "If still missing, tell the seller the item isn't where described.", checklist: ["Message seller with details", "Ask them to confirm drop location"] }
+        ],
+        evidence: ["Delivery note / photo", "Order number", "Tracking number"],
+        contacts: [{ who: "Seller", what: "Can confirm the exact drop location." }],
+        fallback: "If the location was wrong or unsafe and the item is gone, file a 'not received' claim.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order was left at a location I didn't choose.",
+          facts: ["Order number on file", "Delivery note shows an unexpected spot", "Item not found there"],
+          demand: "Please confirm the exact drop location or arrange a resolution."
+        }
+      },
+      plan_misplaced_missing: {
+        type: "plan",
+        summary: "The package was left somewhere unsafe or is simply gone. Treat this as a loss and put it in writing quickly.",
+        steps: [
+          { title: "Document the drop", detail: "Screenshot the delivery photo / note and the unsafe or wrong location.", checklist: ["Save delivery photo", "Note the location described"] },
+          { title: "Tell the seller in writing", detail: "State the item is missing from an unsafe or incorrect drop and ask for a resolution.", checklist: ["Send written notice", "Attach the photo", "Request replacement or refund"] },
+          { title: "Ask the carrier about safe-drop policy", detail: "If the drop breached their stated policy, note it in your claim.", checklist: ["Review carrier safe-drop rules", "Reference them if relevant"] }
+        ],
+        evidence: ["Delivery photo / note", "Order number", "Tracking number", "Timestamp"],
+        contacts: [{ who: "Seller (primary)", what: "Responsible for safe delivery." }],
+        fallback: "If unresolved, dispute the charge with your card issuer using the delivery photo as evidence.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order was left in an unsafe or incorrect location and is now missing.",
+          facts: ["Order number on file", "Delivery photo shows the wrong/unsafe spot", "Item not recovered"],
+          demand: "Please arrange a replacement or refund and review the drop-off handling."
+        }
+      }
+    }
+  },
+
+  {
+    id: "refund_request",
+    title: "Refund requests",
+    emoji: "💸",
+    tagline: "Ask for your money back on something that arrived wrong, broke, or isn't needed.",
+    premium: false,
+    start: "reason",
+    intro: "Refunds go smoother when the reason is specific, the evidence is ready, and the request names the outcome you want.",
+    nodes: {
+      reason: {
+        type: "question",
+        title: "Why are you requesting a refund?",
+        question: "Pick the closest match — it changes what evidence helps most.",
+        options: [
+          { label: "Arrived damaged or defective", value: "damaged", next: "plan_refund_damaged" },
+          { label: "Wrong item or not as described", value: "wrong", next: "plan_refund_wrong" },
+          { label: "Changed my mind / no longer need it", value: "change", next: "plan_refund_change" },
+          { label: "Never received it", value: "noreceive", next: "plan_refund_noreceive" }
+        ]
+      },
+      plan_refund_damaged: {
+        type: "plan",
+        summary: "A damaged or defective item is usually the easiest refund to win — as long as you show the damage clearly and act within the seller's window.",
+        steps: [
+          { title: "Photograph the damage", detail: "Take clear photos of the item, the defect, and the packaging it arrived in.", checklist: ["Photo of the defect", "Photo of the packaging", "Photo of any label / serial"] },
+          { title: "Find the return window", detail: "Check the seller's policy and note the deadline so you don't miss it.", checklist: ["Read the return policy", "Note the deadline"] },
+          { title: "Request the refund with evidence", detail: "Send the photos and ask for a refund or replacement.", checklist: ["Send message with photos", "State refund or replacement preference"] },
+          { title: "Keep the item until told", detail: "Don't discard or return it until the seller confirms what to do.", checklist: ["Wait for instructions", "Note any return label provided"] }
+        ],
+        evidence: ["Photos of damage", "Order number", "Packaging photos", "Policy screenshot"],
+        contacts: [{ who: "Seller support", what: "Handles damage claims." }],
+        fallback: "If the seller refuses despite clear evidence, dispute the charge with your card issuer using the photos.",
+        comms: {
+          recipient: "the seller",
+          situation: "My order arrived damaged / defective.",
+          facts: ["Order number on file", "Clear photos of the damage and packaging", "Request made within the return window"],
+          demand: "Please process a refund or replacement and tell me how to proceed with the item."
+        }
+      },
+      plan_refund_wrong: {
+        type: "plan",
+        summary: "If the item isn't what was described, anchor your request to the listing — what you were promised versus what arrived.",
+        steps: [
+          { title: "Capture the mismatch", detail: "Screenshot the original listing and photo the item you received.", checklist: ["Save the product listing", "Photo the item received", "List the differences"] },
+          { title: "State the discrepancy plainly", detail: "Explain which part of the description the item fails to meet.", checklist: ["Describe the mismatch", "Attach listing + photo"] },
+          { title: "Request refund or correct item", detail: "Ask for a refund, or the correct item if you'd prefer.", checklist: ["Name your preferred outcome", "Provide order #"] }
+        ],
+        evidence: ["Original listing screenshot", "Photo of item received", "Order number"],
+        contacts: [{ who: "Seller support", what: "Resolves not-as-described claims." }],
+        fallback: "If the seller won't honor the listing, dispute the charge and include both screenshots.",
+        comms: {
+          recipient: "the seller",
+          situation: "The item I received does not match its description.",
+          facts: ["Order number on file", "Listing promised X, item is Y", "Photos show the difference"],
+          demand: "Please refund or send the correct item as described."
+        }
+      },
+      plan_refund_change: {
+        type: "plan",
+        summary: "A change-of-mind refund depends entirely on the seller's stated policy. Lead with the policy and stay polite.",
+        steps: [
+          { title: "Read the policy first", detail: "Some sellers allow returns within a window; others mark items final sale.", checklist: ["Find the return policy", "Confirm eligibility"] },
+          { title: "Request the return promptly", detail: "If eligible, start the return before the deadline.", checklist: ["Open the return", "Note the deadline", "Ask about who pays return shipping"] },
+          { title: "Plan for 'no returns'", detail: "If the policy excludes it, consider resale or store credit instead.", checklist: ["Ask about store credit", "Note resale options"] }
+        ],
+        evidence: ["Order number", "Policy screenshot", "Reason for return"],
+        contacts: [{ who: "Seller support", what: "Approves returns per policy." }],
+        fallback: "If it's final sale, a chargeback rarely succeeds for change-of-mind — focus on resale or credit.",
+        comms: {
+          recipient: "the seller",
+          situation: "I'd like to return an item I no longer need.",
+          facts: ["Order number on file", "Request is within the stated return window", "Item unused"],
+          demand: "Please start a return and confirm who covers return shipping."
+        }
+      },
+      plan_refund_noreceive: {
+        type: "plan",
+        summary: "If you never got the item, this overlaps with a missing-delivery claim. Put it in writing and keep the tracking handy.",
+        steps: [
+          { title: "Confirm non-delivery", detail: "Check tracking and your surroundings one more time.", checklist: ["Re-check tracking", "Ask neighbors / household"] },
+          { title: "File the refund request", detail: "Tell the seller you didn't receive it and ask for a refund or reship.", checklist: ["Send written request", "Include order + tracking #"] },
+          { title: "Open a carrier trace", detail: "Start the trace so the delivery can be verified.", checklist: ["File carrier trace", "Record claim ID"] }
+        ],
+        evidence: ["Order number", "Tracking number", "Proof of non-delivery"],
+        contacts: [{ who: "Seller (primary)", what: "Owns delivery." }],
+        fallback: "If unresolved, dispute the charge with your card issuer.",
+        comms: {
+          recipient: "the seller",
+          situation: "I never received my order.",
+          facts: ["Order number on file", "Tracking inconclusive", "Item not received despite expected date"],
+          demand: "Please refund or reship the order."
+        }
+      }
+    }
+  },
+
+  {
+    id: "subscription_cancel",
+    title: "Subscription cancellations",
+    emoji: "🔁",
+    tagline: "Stop a recurring charge when the cancel button is hidden, pricey, or just won't stick.",
+    premium: false,
+    start: "block",
+    intro: "Cancellations work best when you act in writing, keep proof, and know your consumer rights for renewals.",
+    nodes: {
+      block: {
+        type: "question",
+        title: "What's blocking the cancellation?",
+        question: "This decides your first move.",
+        options: [
+          { label: "I can't find a cancel option", value: "find", next: "plan_cancel_find" },
+          { label: "It says I'll lose access immediately / mid-cycle", value: "access", next: "plan_cancel_access" },
+          { label: "It keeps charging after I tried to cancel", value: "keeps", next: "proof_keeps" },
+          { label: "They want a fee to cancel", value: "fee", next: "plan_cancel_fee" }
+        ]
+      },
+      proof_keeps: {
+        type: "question",
+        title: "Do you have proof you cancelled?",
+        question: "Proof changes how firmly you can act.",
+        options: [
+          { label: "Yes, I have a confirmation", value: "yes", next: "plan_cancel_keeps_proof" },
+          { label: "No, I'm not sure it went through", value: "no", next: "plan_cancel_keeps_noproof" }
+        ]
+      },
+      plan_cancel_find: {
+        type: "plan",
+        summary: "If there's no obvious cancel button, it's usually in account settings, billing, or a 'manage' link. Cancelling in writing also creates proof.",
+        steps: [
+          { title: "Look in the right places", detail: "Check Account → Billing/Subscriptions → Manage. Some hide it under 'Pause' or a help article.", checklist: ["Account settings", "Billing / subscriptions", "Help center search 'cancel'"] },
+          { title: "Cancel in writing too", detail: "Email support requesting cancellation as a backup record.", checklist: ["Send written cancel request", "Note the date + plan name"] },
+          { title: "Confirm it stopped", detail: "Watch for the next billing date and a confirmation email.", checklist: ["Mark the next billing date", "Save any confirmation"] }
+        ],
+        evidence: ["Account screenshot", "Written cancel request", "Plan name"],
+        contacts: [{ who: "The service's support", what: "Can action the cancellation." }],
+        fallback: "If they ignore written requests, dispute future charges and show your cancellation email.",
+        comms: {
+          recipient: "support",
+          situation: "I want to cancel my subscription and can't find an option in my account.",
+          facts: ["Account email on file", "Plan name", "Request made in writing on [date]"],
+          demand: "Please cancel the subscription and confirm in writing."
+        }
+      },
+      plan_cancel_access: {
+        type: "plan",
+        summary: "Losing access mid-cycle is common — you typically paid through the period. Decide if you'd rather keep access until it ends.",
+        steps: [
+          { title: "Choose your cutoff", detail: "Many services cancel at period end if you ask; others end immediately.", checklist: ["Decide period-end vs immediate", "Pick the option you prefer"] },
+          { title: "Request the specific cutoff", detail: "Tell them exactly when you want access to stop.", checklist: ["State your preferred end date", "Keep proof"] },
+          { title: "Verify no further charges", detail: "Confirm the next billing date won't charge you.", checklist: ["Confirm final date", "Set a reminder"] }
+        ],
+        evidence: ["Plan name", "Written request", "Billing date"],
+        contacts: [{ who: "The service's support", what: "Sets the cancellation date." }],
+        fallback: "If they charge after your stated end date, dispute with proof of the request.",
+        comms: {
+          recipient: "support",
+          situation: "I'd like to cancel but want to keep access until the end of my paid period.",
+          facts: ["Account email on file", "Plan name", "Paid-through date"],
+          demand: "Please cancel at period end and confirm no further charges."
+        }
+      },
+      plan_cancel_keeps_proof: {
+        type: "plan",
+        summary: "Good — you have proof. A charge after a confirmed cancellation is something you can challenge directly and, if needed, dispute.",
+        steps: [
+          { title: "Send the proof", detail: "Reply with your cancellation confirmation and the new charge.", checklist: ["Attach cancellation confirmation", "Note the new charge date"] },
+          { title: "Request a refund of the new charge", detail: "Ask them to reverse the post-cancellation payment.", checklist: ["Request refund", "Keep their reply"] },
+          { title: "Dispute if ignored", detail: "If they won't refund, take the proof to your card issuer.", checklist: ["Open card dispute", "Include confirmation + charge"] }
+        ],
+        evidence: ["Cancellation confirmation", "New charge receipt", "Account email"],
+        contacts: [{ who: "The service's support (then card issuer)", what: "Refunds the erroneous charge." }],
+        fallback: "Card issuers generally side with a documented pre-charge cancellation.",
+        comms: {
+          recipient: "support",
+          situation: "I cancelled my subscription (confirmation attached) but was charged again.",
+          facts: ["Cancellation confirmation on file", "New charge on [date]", "Account email"],
+          demand: "Please refund the charge made after cancellation."
+        }
+      },
+      plan_cancel_keeps_noproof: {
+        type: "plan",
+        summary: "Without proof, act now to create it: cancel through the account and in writing, then watch the next billing date.",
+        steps: [
+          { title: "Cancel through the account now", detail: "Use the in-app flow and screenshot the confirmation.", checklist: ["Cancel in app", "Screenshot confirmation"] },
+          { title: "Email as backup", detail: "Send a written cancellation request the same day.", checklist: ["Send written request", "Note the date"] },
+          { title: "Monitor the next charge", detail: "If it charges again, you now have proof to dispute.", checklist: ["Mark next billing date", "Save confirmations"] }
+        ],
+        evidence: ["Screenshot of cancellation", "Written request", "Plan name"],
+        contacts: [{ who: "The service's support", what: "Actions the cancellation." }],
+        fallback: "If it charges again, dispute with your new proof of cancellation.",
+        comms: {
+          recipient: "support",
+          situation: "I tried to cancel earlier and was charged again. I'm cancelling now in writing.",
+          facts: ["Account email on file", "Plan name", "Request made on [date]"],
+          demand: "Please cancel immediately and refund the latest charge."
+        }
+      },
+      plan_cancel_fee: {
+        type: "plan",
+        summary: "Cancellation fees are sometimes unenforceable depending on your location and the contract. Question it in writing and check your rights.",
+        steps: [
+          { title: "Check the terms you agreed to", detail: "Find whether a cancellation fee was disclosed at sign-up.", checklist: ["Re-read the terms", "Note where the fee is mentioned"] },
+          { title: "Question the fee in writing", detail: "Ask them to waive it, citing consumer rules if relevant.", checklist: ["Request a waiver", "Reference your rights if applicable"] },
+          { title: "Decide your line", detail: "If they refuse and the fee is small, weigh it against the ongoing cost.", checklist: ["Compare fee vs continued charges", "Choose your action"] }
+        ],
+        evidence: ["Terms of service", "Fee disclosure", "Written request"],
+        contacts: [{ who: "The service's support", what: "Can waive or enforce the fee." }],
+        fallback: "If a fee was never disclosed, a card issuer or consumer authority may help.",
+        comms: {
+          recipient: "support",
+          situation: "I'd like to cancel and was told there's a cancellation fee.",
+          facts: ["Account email on file", "Plan name", "Fee not clearly disclosed at sign-up (if true)"],
+          demand: "Please waive the cancellation fee and process the cancellation."
+        }
+      }
+    }
+  },
+
+  /* ========================== PREMIUM ========================== */
+  {
+    id: "unexpected_charge",
+    title: "Unexpected charges",
+    emoji: "⚠️",
+    tagline: "Make sense of a charge you don't recognize, that's too high, or that keeps returning.",
+    premium: true,
+    start: "kind",
+    intro: "An unexpected charge needs three things: identify it, gather proof, and contact the right party in the right order.",
+    nodes: {
+      kind: {
+        type: "question",
+        title: "What kind of charge is it?",
+        question: "This changes who you contact first.",
+        options: [
+          { label: "A charge I don't recognize at all", value: "unknown", next: "plan_charge_unknown" },
+          { label: "A higher amount than expected", value: "amount", next: "plan_charge_amount" },
+          { label: "A recurring subscription I thought I cancelled", value: "recurring", next: "proof_recurring" }
+        ]
+      },
+      proof_recurring: {
+        type: "question",
+        title: "Do you have proof you cancelled?",
+        question: "Proof decides how firmly you act.",
+        options: [
+          { label: "Yes, I have confirmation", value: "yes", next: "plan_charge_recurring_proof" },
+          { label: "No / not sure", value: "no", next: "plan_charge_recurring_noproof" }
+        ]
+      },
+      plan_charge_unknown: {
+        type: "plan",
+        summary: "A charge you don't recognize could be a forgotten merchant, a family member's card, or fraud. Rule out the harmless causes before disputing.",
+        steps: [
+          { title: "Identify the merchant", detail: "Search the exact descriptor online and check with anyone who shares the card.", checklist: ["Google the charge descriptor", "Ask household / joint holders", "Match the amount + date"] },
+          { title: "Check for a free trial conversion", detail: "Many mystery charges are trials that became paid. Look for a sign-up email.", checklist: ["Search email for the merchant", "Check trial start date"] },
+          { title: "Contact the merchant, then your bank", detail: "Ask the merchant to reverse it; if no luck, dispute with your card issuer.", checklist: ["Message the merchant", "Open a card dispute if needed"] }
+        ],
+        evidence: ["Statement screenshot", "Charge descriptor + amount + date", "Any sign-up email"],
+        contacts: [{ who: "Merchant first, then card issuer", what: "Reverses or disputes the charge." }],
+        fallback: "If you suspect fraud, report the card as compromised and request a new one.",
+        comms: {
+          recipient: "the merchant",
+          situation: "I don't recognize a charge from your company on my statement.",
+          facts: ["Charge descriptor and amount", "Transaction date", "No record of ordering"],
+          demand: "Please clarify the charge or reverse it."
+        }
+      },
+      plan_charge_amount: {
+        type: "plan",
+        summary: "A higher-than-expected amount is often tax, a tip, a currency conversion, or a bundled fee. Pin down the difference before complaining.",
+        steps: [
+          { title: "Break down the total", detail: "Compare the receipt or order to the charge and find the gap.", checklist: ["List expected vs actual", "Identify tax / fee / tip", "Check currency conversion"] },
+          { title: "Raise the specific difference", detail: "Point to the exact line item that's wrong.", checklist: ["State the discrepancy", "Attach the receipt"] },
+          { title: "Request the correction", detail: "Ask for a refund of the overcharge.", checklist: ["Request refund of difference", "Keep their reply"] }
+        ],
+        evidence: ["Receipt / order summary", "Statement screenshot", "Expected vs actual breakdown"],
+        contacts: [{ who: "The merchant", what: "Corrects billing errors." }],
+        fallback: "If they won't correct a clear error, dispute the difference with your card issuer.",
+        comms: {
+          recipient: "the merchant",
+          situation: "I was charged more than the agreed amount.",
+          facts: ["Order / receipt on file", "Expected amount vs charged amount", "Source of the difference identified"],
+          demand: "Please refund the overcharge."
+        }
+      },
+      plan_charge_recurring_proof: {
+        type: "plan",
+        summary: "You cancelled but it charged again. With proof, this is a strong dispute — reverse the new charge and confirm the cancellation stuck.",
+        steps: [
+          { title: "Send the proof + new charge", detail: "Attach your cancellation confirmation and the latest charge.", checklist: ["Attach cancellation proof", "Note new charge date"] },
+          { title: "Request the refund", detail: "Ask them to reverse the post-cancellation payment.", checklist: ["Request refund", "Confirm cancellation is active"] },
+          { title: "Dispute if needed", detail: "Take the proof to your card issuer if they refuse.", checklist: ["Open dispute", "Include both documents"] }
+        ],
+        evidence: ["Cancellation confirmation", "New charge receipt", "Account email"],
+        contacts: [{ who: "Merchant, then card issuer", what: "Refunds the erroneous charge." }],
+        fallback: "Card issuers generally side with a documented pre-charge cancellation.",
+        comms: {
+          recipient: "the merchant",
+          situation: "I cancelled (confirmation attached) but was charged again.",
+          facts: ["Cancellation confirmation on file", "New charge on [date]", "Account email"],
+          demand: "Please refund the charge after cancellation and confirm cancellation."
+        }
+      },
+      plan_charge_recurring_noproof: {
+        type: "plan",
+        summary: "Without proof, create it now: cancel in the account, in writing, and monitor the next billing date.",
+        steps: [
+          { title: "Cancel and screenshot", detail: "Use the in-app flow and capture confirmation.", checklist: ["Cancel in app", "Screenshot confirmation"] },
+          { title: "Email as backup", detail: "Send a written cancellation the same day.", checklist: ["Send written request", "Note the date"] },
+          { title: "Watch the next charge", detail: "If it charges again, you now have proof to dispute.", checklist: ["Mark next billing date", "Save everything"] }
+        ],
+        evidence: ["Screenshot of cancellation", "Written request", "Plan name"],
+        contacts: [{ who: "The merchant", what: "Actions the cancellation." }],
+        fallback: "If it charges again, dispute with your new proof of cancellation.",
+        comms: {
+          recipient: "the merchant",
+          situation: "I tried to cancel and was charged again. Cancelling now in writing.",
+          facts: ["Account email on file", "Plan name", "Request made on [date]"],
+          demand: "Please cancel and refund the latest charge."
+        }
+      }
+    }
+  },
+
+  {
+    id: "difficult_conversation",
+    title: "Difficult conversations",
+    emoji: "💬",
+    tagline: "Find the right words for a tense talk with a boss, partner, friend, or neighbor.",
+    premium: true,
+    start: "who",
+    intro: "Hard conversations go better with a clear goal, a calm opener, and a planned response if things get defensive.",
+    nodes: {
+      who: {
+        type: "question",
+        title: "Who do you need to talk to?",
+        question: "The setting shapes the tone and the channel.",
+        options: [
+          { label: "A manager or boss", value: "boss", next: "goal" },
+          { label: "A partner, family member, or roommate", value: "personal", next: "goal" },
+          { label: "A friend", value: "friend", next: "goal" }
+        ]
+      },
+      goal: {
+        type: "question",
+        title: "What do you want from the conversation?",
+        question: "Name the outcome so your message stays focused.",
+        options: [
+          { label: "Set or hold a boundary", value: "boundary", next: "plan_conv_boundary" },
+          { label: "Request a change in behavior", value: "change", next: "plan_conv_change" },
+          { label: "Deliver difficult news", value: "news", next: "plan_conv_news" },
+          { label: "Resolve a conflict", value: "conflict", next: "plan_conv_conflict" }
+        ]
+      },
+      plan_conv_boundary: {
+        type: "plan",
+        summary: "Boundary conversations work best when they're specific, calm, and about your needs — not the other person's character.",
+        steps: [
+          { title: "Name the boundary clearly", detail: "State the behavior and the limit in one or two sentences.", checklist: ["Write the boundary as a sentence", "Focus on the behavior, not the person"] },
+          { title: "Lead with the relationship", detail: "Open by valuing the relationship so it doesn't feel like an attack.", checklist: ["Draft a warm opener", "State why this matters"] },
+          { title: "Plan the consequence", detail: "Decide quietly what you'll do if the boundary isn't respected — and only say it if needed.", checklist: ["Decide your follow-through", "Keep it proportionate"] },
+          { title: "Choose the channel", detail: "In-person or call for close relationships; written for a paper trail at work.", checklist: ["Pick time + place", "Or send a calm written note"] }
+        ],
+        evidence: ["Your one-sentence boundary", "Specific examples", "Preferred channel"],
+        contacts: [{ who: "The person involved", what: "The conversation partner." }],
+        fallback: "If they react defensively, pause, restate the boundary once, and revisit later.",
+        comms: {
+          recipient: "the other person",
+          situation: "I'd like to talk about a boundary I need to set.",
+          facts: ["Specific behavior to address", "The limit you're asking for", "Why it matters to you"],
+          demand: "Please respect this boundary going forward."
+        }
+      },
+      plan_conv_change: {
+        type: "plan",
+        summary: "Asking someone to change behavior lands better as a request with 'I' statements and a concrete ask.",
+        steps: [
+          { title: "Use an 'I' statement", detail: "Describe the impact on you rather than labeling them.", checklist: ["Draft 'When X happens, I feel Y'", "Avoid blame words"] },
+          { title: "Make a specific ask", detail: "Name the exact change you'd like, not just 'be better'.", checklist: ["State the behavior you want", "Give a small example"] },
+          { title: "Invite their view", detail: "Ask what they think and whether it's workable.", checklist: ["Ask an open question", "Listen before replying"] }
+        ],
+        evidence: ["The 'I' statement", "The specific request", "A realistic timeframe"],
+        contacts: [{ who: "The person involved", what: "The conversation partner." }],
+        fallback: "If they can't or won't change, decide your own next step calmly.",
+        comms: {
+          recipient: "the other person",
+          situation: "I'd like to ask for a change in how we handle things.",
+          facts: ["The impact you've noticed", "The specific change you'd like", "A workable timeframe"],
+          demand: "Please help by [specific change]."
+        }
+      },
+      plan_conv_news: {
+        type: "plan",
+        summary: "Delivering hard news is about clarity, empathy, and giving the other person room to react.",
+        steps: [
+          { title: "Lead with the news", detail: "Don't bury it — state it plainly and early.", checklist: ["Write the core message", "Keep it direct but kind"] },
+          { title: "Show you understand the impact", detail: "Acknowledge how it affects them without over-promising.", checklist: ["Name the impact", "Avoid false reassurance"] },
+          { title: "Offer next steps", detail: "Give a clear 'what happens now' so they're not left adrift.", checklist: ["State immediate next steps", "Offer to talk further"] }
+        ],
+        evidence: ["The core message", "Key facts only", "Next-step plan"],
+        contacts: [{ who: "The person involved", what: "The conversation partner." }],
+        fallback: "If emotions run high, pause and revisit when things settle.",
+        comms: {
+          recipient: "the other person",
+          situation: "I have some difficult news to share.",
+          facts: ["The decision or fact", "Why it's happening", "What changes for them"],
+          demand: "I wanted you to hear it from me directly."
+        }
+      },
+      plan_conv_conflict: {
+        type: "plan",
+        summary: "Resolving conflict is less about winning and more about finding the smallest step both can accept.",
+        steps: [
+          { title: "State your view without attack", detail: "Share your perspective using 'I', then invite theirs.", checklist: ["Draft your view", "Plan to listen first"] },
+          { title: "Find the shared interest", detail: "Name something you both want, even loosely.", checklist: ["Identify common ground", "Say it out loud"] },
+          { title: "Propose a small next step", detail: "Suggest one concrete, low-risk action to move forward.", checklist: ["Name one step", "Agree on who does what"] }
+        ],
+        evidence: ["Your perspective (1 paragraph)", "The shared interest", "One proposed step"],
+        contacts: [{ who: "The other person", what: "The conversation partner." }],
+        fallback: "If you can't agree, agree to cool off and revisit with a set time.",
+        comms: {
+          recipient: "the other person",
+          situation: "I'd like to work through what happened between us.",
+          facts: ["Your perspective", "What you both seem to want", "A small step forward"],
+          demand: "Can we find a way forward that works for both of us?"
+        }
+      }
+    }
+  },
+
+  {
+    id: "unresponsive_company",
+    title: "Unresponsive companies",
+    emoji: "📭",
+    tagline: "Get a reply when a business goes silent after you reached out.",
+    premium: true,
+    start: "tried",
+    intro: "Silence usually responds to a louder, written, escalated paper trail. Build it step by step.",
+    nodes: {
+      tried: {
+        type: "question",
+        title: "What have you already tried?",
+        question: "This tells you the next escalation level.",
+        options: [
+          { label: "Only email so far", value: "email", next: "plan_unresp_email" },
+          { label: "Email and calls, no reply", value: "calls", next: "plan_unresp_calls" },
+          { label: "Social media DM", value: "social", next: "plan_unresp_social" }
+        ]
+      },
+      plan_unresp_email: {
+        type: "plan",
+        summary: "A single email is easy to miss. Add a clear subject, a deadline, and a second channel.",
+        steps: [
+          { title: "Send a clear, dated follow-up", detail: "Use a specific subject and state what you need by when.", checklist: ["Clear subject line", "State the ask + deadline", "Attach prior messages"] },
+          { title: "Add a second channel", detail: "Try phone or a support portal so it's not one inbox.", checklist: ["Call during hours", "Or use the support portal"] },
+          { title: "Set a follow-up date", detail: "If no reply by your deadline, escalate.", checklist: ["Mark the deadline", "Prepare next step"] }
+        ],
+        evidence: ["Prior email thread", "Your follow-up", "Reference / order number"],
+        contacts: [{ who: "The company's support", what: "Owns the response." }],
+        fallback: "If still silent, move to calls + a public or formal complaint.",
+        comms: {
+          recipient: "the company",
+          situation: "I emailed earlier and haven't had a reply.",
+          facts: ["Previous message date", "Reference / order number", "The specific thing I need"],
+          demand: "Please respond by [date] with an update."
+        }
+      },
+      plan_unresp_calls: {
+        type: "plan",
+        summary: "Email and calls with no reply means it's time for a written escalation with a deadline and a named next step.",
+        steps: [
+          { title: "Send a written escalation", detail: "Summarize attempts, state the deadline, and name the consequence.", checklist: ["List your attempts", "Set a firm deadline", "Note next step (complaint/dispute)"] },
+          { title: "Use a formal channel", detail: "A complaints email or portal carries more weight than general support.", checklist: ["Find the complaints contact", "Send there"] },
+          { title: "Prepare the external step", detail: "Know your card-dispute or regulator option before you need it.", checklist: ["Identify dispute path", "Gather evidence"] }
+        ],
+        evidence: ["Log of attempts (dates/times)", "Reference numbers", "Written escalation"],
+        contacts: [{ who: "Complaints team, then regulator / card issuer", what: "Forces a response." }],
+        fallback: "After the deadline, file the chargeback or complaint you named.",
+        comms: {
+          recipient: "the company",
+          situation: "I've emailed and called with no response.",
+          facts: ["Dates of attempts", "Reference / order number", "Unresolved issue"],
+          demand: "Please respond by [date] or I will escalate (chargeback / complaint)."
+        }
+      },
+      plan_unresp_social: {
+        type: "plan",
+        summary: "Public DMs get attention but rarely resolve. Move the conversation to a private, recorded channel.",
+        steps: [
+          { title: "Reply publicly, move privately", detail: "Acknowledge publicly, then ask to continue by email/DM with a reference.", checklist: ["Brief public reply", "Request private channel", "Share reference"] },
+          { title: "Send the full context privately", detail: "Don't rely on the social thread — email the detail.", checklist: ["Email the situation", "Attach evidence"] },
+          { title: "Keep it professional", detail: "Public posts are permanent; stay factual and calm.", checklist: ["Avoid accusations", "Stick to facts"] }
+        ],
+        evidence: ["Public post link", "Reference number", "Private message copy"],
+        contacts: [{ who: "The company's support / social team", what: "Monitors public channels." }],
+        fallback: "If social goes nowhere, escalate via a written complaint.",
+        comms: {
+          recipient: "the company",
+          situation: "I reached out on social and still need a resolution.",
+          facts: ["Public post reference", "Issue summary", "Reference / order number"],
+          demand: "Please continue this privately and resolve it by [date]."
+        }
+      }
+    }
+  },
+
+  {
+    id: "missed_appointment",
+    title: "Missed appointments",
+    emoji: "🗓️",
+    tagline: "Handle a no-show — yours or theirs — without losing money or the relationship.",
+    premium: true,
+    start: "side",
+    intro: "Who missed it decides everything: reschedule gracefully, or claim a refund for a no-show you didn't cause.",
+    nodes: {
+      side: {
+        type: "question",
+        title: "Whose appointment was missed?",
+        question: "This sets the right tone and next step.",
+        options: [
+          { label: "I missed one I booked", value: "me", next: "plan_missed_me" },
+          { label: "A professional or company no-showed on me", value: "them", next: "plan_missed_them" }
+        ]
+      },
+      plan_missed_me: {
+        type: "plan",
+        summary: "If you missed it, a prompt, honest reschedule limits fees and keeps the relationship intact.",
+        steps: [
+          { title: "Notify them immediately", detail: "Don't wait — a quick note shows good faith.", checklist: ["Send a same-day note", "Apologize briefly"] },
+          { title: "Ask about the policy", detail: "Find out if a fee applies and whether it can be waived.", checklist: ["Ask about no-show fee", "Request a waiver if first time"] },
+          { title: "Reschedule promptly", detail: "Offer times so you're not left waiting.", checklist: ["Propose 2–3 times", "Confirm in writing"] }
+        ],
+        evidence: ["Appointment details", "Policy (if known)", "Your note"],
+        contacts: [{ who: "The provider's office", what: "Handles rescheduling." }],
+        fallback: "If a fee stands, ask for a one-time courtesy waiver citing your history.",
+        comms: {
+          recipient: "the provider",
+          situation: "I missed my appointment and apologize.",
+          facts: ["Appointment date/time", "First occurrence (if true)", "Willingness to reschedule"],
+          demand: "Please waive any fee if possible and let me reschedule."
+        }
+      },
+      plan_missed_them: {
+        type: "plan",
+        summary: "If they no-showed, you may be owed a refund, credit, or priority reschedule — especially if you paid or lost time.",
+        steps: [
+          { title: "Document the no-show", detail: "Note the date, time, and that you were ready and waiting.", checklist: ["Record date/time", "Note you were present/ready", "Save any confirmation"] },
+          { title: "Request a remedy", detail: "Ask for a refund, credit, or priority reschedule.", checklist: ["State your preferred remedy", "Reference the booking"] },
+          { title: "Escalate if dismissed", detail: "If they refuse unfairly, raise it with a manager or your card issuer.", checklist: ["Ask for a manager", "Prepare a dispute"] }
+        ],
+        evidence: ["Booking confirmation", "No-show notes", "Any cost you incurred"],
+        contacts: [{ who: "The provider, then a manager / card issuer", what: "Provides the remedy." }],
+        fallback: "If you paid and they won't remedy, dispute the charge with your notes.",
+        comms: {
+          recipient: "the provider",
+          situation: "The professional did not show for our scheduled appointment.",
+          facts: ["Appointment date/time", "I was present/ready", "Any cost I incurred"],
+          demand: "Please refund, credit, or reschedule at priority."
+        }
+      }
+    }
+  },
+
+  {
+    id: "household_problem",
+    title: "Household problems",
+    emoji: "🏠",
+    tagline: "Leaks, breakdowns, pests, and neighbor or landlord disputes — handled in writing.",
+    premium: true,
+    start: "type",
+    intro: "Household issues escalate fast. The rule: notify in writing, act on safety first, and keep a dated record.",
+    nodes: {
+      type: {
+        type: "question",
+        title: "What kind of problem?",
+        question: "Pick the closest — safety always comes first.",
+        options: [
+          { label: "Leak or water issue", value: "leak", next: "urgency" },
+          { label: "Appliance breakdown", value: "appliance", next: "urgency" },
+          { label: "Pest issue", value: "pest", next: "urgency" },
+          { label: "Dispute with landlord or neighbor", value: "dispute", next: "plan_house_dispute" }
+        ]
+      },
+      urgency: {
+        type: "question",
+        title: "Is it urgent or a safety risk?",
+        question: "If there's immediate danger (gas, flood, fire risk), act on safety before anything else.",
+        options: [
+          { label: "Yes — urgent / unsafe", value: "urgent", next: "plan_house_urgent" },
+          { label: "No — inconvenient but safe", value: "safe", next: "plan_house_safe" }
+        ]
+      },
+      plan_house_urgent: {
+        type: "plan",
+        summary: "For urgent or unsafe issues (active leak, gas smell, electrical fault), protect people and property first, then notify in writing.",
+        steps: [
+          { title: "Make it safe first", detail: "Shut off water/gas/power if you safely can, and evacuate if needed. Call emergency services for danger.", checklist: ["Cut the source if safe", "Evacuate if unsafe", "Call emergency # if needed"] },
+          { title: "Notify the responsible party in writing", detail: "Tell the landlord/owner or utility immediately with the time.", checklist: ["Send written notice now", "State it's urgent/safety", "Note the time"] },
+          { title: "Document everything", detail: "Photo the damage and keep a log of who you told and when.", checklist: ["Take photos", "Log calls/messages", "Save receipts for emergency fixes"] }
+        ],
+        evidence: ["Photos of the hazard", "Written notice", "Time-stamped log", "Receipts for urgent repairs"],
+        contacts: [{ who: "Landlord / owner (or emergency services)", what: "Responds to safety." }],
+        fallback: "If a landlord ignores a safety issue, contact your local housing authority.",
+        comms: {
+          recipient: "the landlord",
+          situation: "There is an urgent / unsafe household issue that needs immediate attention.",
+          facts: ["What the hazard is", "Time it was discovered", "What I've done to make it safe"],
+          demand: "Please arrange an urgent repair and confirm when."
+        }
+      },
+      plan_house_safe: {
+        type: "plan",
+        summary: "For safe-but-annoying issues, a clear written notice with photos and a reasonable deadline usually gets a repair scheduled.",
+        steps: [
+          { title: "Notify in writing with detail", detail: "Describe the problem, attach photos, and give a reasonable timeframe.", checklist: ["Written notice", "Photos", "Reasonable deadline"] },
+          { title: "Know who's responsible", detail: "Renters: usually the landlord. Owners: your own contractor/insurance.", checklist: ["Confirm responsibility", "Check your lease if renting"] },
+          { title: "Follow up if silent", detail: "If no reply by the deadline, send a firmer reminder.", checklist: ["Mark follow-up date", "Send reminder"] }
+        ],
+        evidence: ["Photos", "Written notice", "Lease clause (renters)"],
+        contacts: [{ who: "Landlord / owner or contractor", what: "Handles the repair." }],
+        fallback: "Renters: if the landlord won't act on a habitability issue, contact your local housing authority.",
+        comms: {
+          recipient: "the landlord",
+          situation: "There's a household issue that needs repair.",
+          facts: ["What the issue is", "Photos attached", "Reasonable timeframe requested"],
+          demand: "Please schedule the repair and confirm a date."
+        }
+      },
+      plan_house_dispute: {
+        type: "plan",
+        summary: "Disputes with a landlord or neighbor calm down when you put the facts in writing and propose a specific fix.",
+        steps: [
+          { title: "State the facts plainly", detail: "Describe the issue without accusations; stick to what happened.", checklist: ["Write the facts", "Avoid blame language", "Note dates"] },
+          { title: "Propose a specific resolution", detail: "Name the action you'd like, not just the complaint.", checklist: ["State the fix you want", "Offer a timeframe"] },
+          { title: "Keep a record", detail: "Save the message and any reply; it protects you later.", checklist: ["Save the thread", "Log any conversations"] }
+        ],
+        evidence: ["Timeline of events", "Photos if relevant", "Your written request"],
+        contacts: [{ who: "The landlord or neighbor", what: "The other party." }],
+        fallback: "If it's a tenancy dispute, contact your local tenant/housing authority for guidance.",
+        comms: {
+          recipient: "the other party",
+          situation: "I'd like to resolve an issue between us.",
+          facts: ["What happened", "Dates involved", "The resolution I'm proposing"],
+          demand: "Please let me know if this works or suggest an alternative."
+        }
+      }
+    }
+  }
+];
+
+/* =====================================================================
+   NEXTMOVE — Application engine
+   Lantern Crumb Studio
+   Pure HTML/CSS/JS. No paid APIs, databases, or subscriptions.
+   ===================================================================== */
+
+const CONFIG = {
+  brand: "Lantern Crumb Studio",
+  // Set this to your Payhip membership / checkout URL to connect Premium.
+  payhipUrl: "https://lanterncrumbstudio.com/b/FDQcb",
+  payhipMonthly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=lKzy2DV8BX",
+  payhipYearly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=x2GZae2eBp",
+  // Demo unlock code for exploring Premium journeys without a live payment.
+  premiumAccessCode: "NEXTMOVE",
+  // Pricing (all amounts in CONFIG.currency)
+  currency: "USD",
+  pricing: { monthly: 9.99, yearly: 79.99, extra: 4.99 }
+};
+
+function money(n) {
+  return "$" + Number(n).toFixed(2) + " " + (CONFIG.currency || "USD");
+}
+
+/* ----------------------------- State ----------------------------- */
+const state = {
+  screen: "home",          // home | flow | plan
+  problem: null,
+  path: [],                // ordered node ids visited (questions)
+  current: null,           // current node id
+  plan: null,              // active plan node
+  answers: {},             // nodeId -> { label, value }
+  notes: {},              // nodeId -> free-text answer/notes
+  tone: "friendly",
+  messages: null          // built message variants for the plan
+};
+
+let premiumUnlocked = (function () {
+  try { return localStorage.getItem("nm_premium") === "1"; } catch (e) { return false; }
+})();
+
+/* --------------------------- Utilities --------------------------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const app = $("#app");
+const modalRoot = $("#modal-root");
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function findProblem(id) {
+  return NEXTMOVE_PROBLEMS.find(p => p.id === id) || null;
+}
+
+function clearModal() { modalRoot.innerHTML = ""; }
+
+/* --------------------- Communication builder --------------------- */
+/* comms: { recipient, situation, facts:[], demand }
+   userInputs: array of strings the user typed at each step (their own words) */
+function buildMessages(comms, userInputs) {
+  const recipient = (comms && comms.recipient) || "you";
+  const Recipient = (function(){ let s=(recipient||"there").trim(); if(s.toLowerCase().indexOf("the ")===0) s=s.slice(4); if(!s) s="there"; return s.charAt(0).toUpperCase()+s.slice(1); })();
+  const situation = (comms && comms.situation) || "";
+  const baseFacts = (comms && comms.facts && comms.facts.length)
+    ? comms.facts.join(". ") + "." : "";
+  const userLines = (userInputs && userInputs.length)
+    ? userInputs.map(s => (s || "").trim()).filter(Boolean) : [];
+  const userText = userLines.join(" ");
+  const lead = (situation + (userText ? " " + userText : "")).trim();
+  const demand = (comms && comms.demand) || "Please help me resolve this.";
+
+  const friendly =
+`Hi there,
+
+${lead} I was hoping you could help me get this sorted.` +
+(baseFacts ? ` A few details: ${baseFacts}` : "") + ` ${demand}
+
+Thanks so much for your help,
+[Your name]`;
+
+  const professional =
+`Dear ${Recipient},
+
+${lead}` +
+(baseFacts ? ` For reference: ${baseFacts}` : "") + ` ${demand} I would appreciate a response by [date] so we can resolve this promptly.
+
+Kind regards,
+[Your name]
+[Order / Account #]`;
+
+  const firm =
+`To ${Recipient},
+
+${lead}` +
+(baseFacts ? ` ${baseFacts}` : "") + ` This remains unresolved. ${demand} If I do not receive a satisfactory resolution by [date], I will escalate this (including a chargeback or formal complaint where applicable).
+
+Sincerely,
+[Your name]`;
+
+  return { friendly, professional, firm };
+}
+
+/* ============================ RENDER ============================ */
+
+function renderHome() {
+  state.screen = "home";
+  const free = NEXTMOVE_PROBLEMS.filter(p => !p.premium);
+
+  const card = (p) => `
+    <button class="problem-card" data-action="start" data-id="${esc(p.id)}" type="button">
+      <span class="pc-emoji" aria-hidden="true">${esc(p.emoji)}</span>
+      <span class="pc-title">${esc(p.title)}</span>
+      <span class="pc-tag">${esc(p.tagline)}</span>
+      <span class="pc-go">Start &rarr;</span>
+    </button>`;
+
+  app.innerHTML = `
+    <section class="hero fade-in">
+      <p class="section-eyebrow">Lantern Crumb Studio</p>
+      <h1>We make life's complications a little easier.</h1>
+      <p class="tagline">NEXTMOVE is our free tool that turns a stressful surprise into a clear, step-by-step plan.</p>
+      <p class="lede">Life throws curveballs &mdash; a lost package, a surprise charge, a hard conversation. We build calm, practical tools so you always know what to do next.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" data-action="start" data-id="${esc(free[0].id)}" type="button">Start free &mdash; ${esc(free[0].title)}</button>
+        <button class="btn btn-ghost" data-action="how" type="button">How it works</button>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <p class="section-eyebrow">Who we are</p>
+      <h2>A small studio with one big goal: make everyday life easier.</h2>
+    </div>
+    <div class="mission">
+      <h3>We build gentle tools for the moments life gets messy.</h3>
+      <p>Lantern Crumb Studio makes practical, jargon-free helpers for the everyday problems nobody warns you about. No pressure, no fine print &mdash; just a clear path forward when something goes wrong. NEXTMOVE is our first step: a free guide that helps you act instead of worry.</p>
+      <ul class="beliefs">
+        <li><span class="tk">&#10003;</span><span>Clear is kind. We explain the next step in plain language you can actually use.</span></li>
+        <li><span class="tk">&#10003;</span><span>Help should be free at the point of need. The basics are always free.</span></li>
+        <li><span class="tk">&#10003;</span><span>Small wins add up. One sorted situation is a lighter, calmer day.</span></li>
+      </ul>
+    </div>
+
+    <section class="how" aria-label="How it works">
+      <div class="how-card">
+        <span class="num">1</span>
+        <h3>Pick a situation</h3>
+        <p>Choose what happened — a missing delivery, an unexpected charge, a tough conversation, and more.</p>
+      </div>
+      <div class="how-card">
+        <span class="num">2</span>
+        <h3>Answer a few questions</h3>
+        <p>NEXTMOVE adapts. Your answers shape the next questions and the plan you get.</p>
+      </div>
+      <div class="how-card">
+        <span class="num">3</span>
+        <h3>Get your next move</h3>
+        <p>A numbered action plan, a checklist, and a ready-to-send message — printable and downloadable.</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <p class="section-eyebrow">What you get</p>
+      <h2>Everything you need to act &mdash; not just advice</h2>
+    </div>
+    <div class="get-grid">
+      <div class="get-card">
+        <span class="get-ic">&#10003;</span>
+        <h3>A clear action plan</h3>
+        <p>Step-by-step moves in the right order, with a checklist you can tick off as you go.</p>
+      </div>
+      <div class="get-card">
+        <span class="get-ic">&#9993;</span>
+        <h3>Three ready-to-send letters</h3>
+        <p>Friendly, professional, and firm versions &mdash; written from your answers, ready to copy or print.</p>
+      </div>
+      <div class="get-card">
+        <span class="get-ic">&#128205;</span>
+        <h3>A step-by-step timeline</h3>
+        <p>A visual roadmap of what to do and when, so nothing slips through the cracks.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <p class="section-eyebrow">Example</p>
+      <h3>A missing delivery, sorted in minutes</h3>
+      <p>You tell NEXTMOVE your package shows delivered but never arrived. It asks a couple of quick questions, you add the order number and what you saw, and it hands you a plan plus a polite message to the seller &mdash; ready to send.</p>
+    </div>
+
+    <div class="section-head">
+      <p class="section-eyebrow">Questions</p>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item"><h4>What is Lantern Crumb Studio?</h4><p>A small studio building calm, practical tools that make everyday life easier. NEXTMOVE is our free guide for when something goes wrong.</p></div>
+      <div class="faq-item"><h4>Why is the free tool free?</h4><p>Because help should be free when you need it most. The basics are always free; Premium simply adds more situations and downloadable guides.</p></div>
+      <div class="faq-item"><h4>Is this legal or financial advice?</h4><p>No. NEXTMOVE gives general guidance and suggested steps. For anything serious, check with a qualified professional.</p></div>
+      <div class="faq-item"><h4>Do I need an account?</h4><p>No. The free tool works without sign-up, and your answers stay in your browser.</p></div>
+      <div class="faq-item"><h4>What does Premium add?</h4><p>20+ downloadable PDF guides and the deeper journeys &mdash; charges, tough conversations, unresponsive companies, and more.</p></div>
+    </div>
+
+    <div class="section-head">
+      <p class="section-eyebrow">NEXTMOVE Free</p>
+      <h2>Pick a situation to get started</h2>
+    </div>
+    <div class="problem-grid">${free.map(card).join("")}</div>
+
+    <div class="free-cta">
+      <p class="fc-eyebrow">Want the harder situations too?</p>
+      <h2>Get the full NEXTMOVE system</h2>
+      <p class="fc-sub">NEXTMOVE Premium unlocks 20+ downloadable PDF guides and the deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, and more.</p>
+      <button class="btn btn-primary" data-action="go-premium" type="button">See NEXTMOVE Premium</button>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFlow() {
+  state.screen = "flow";
+  const p = state.problem;
+  const node = p.nodes[state.current];
+  const step = state.path.length;
+  const pct = Math.max(12, Math.min((step / 4) * 100, 100));
+
+  const sel = state.answers[state.current];
+  const options = node.options.map(o => `
+    <button class="option${sel && sel.next === o.next ? " selected" : ""}" data-action="select-option" data-next="${esc(o.next)}" data-label="${esc(o.label)}" type="button">
+      <span class="dot" aria-hidden="true"></span>
+      <span>${esc(o.label)}</span>
+    </button>`).join("");
+
+  app.innerHTML = `
+    <section class="flow fade-in">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>${esc(p.emoji)} ${esc(p.title)}</span>
+          <span>Step ${step}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+
+      <div class="q-card">
+        <p class="q-step">Step ${step} of your plan</p>
+        <h2>${esc(node.title)}</h2>
+        <p class="q-sub">${esc(node.question)}</p>
+
+        <label class="q-ans-label" for="qAnswer">Your answer &mdash; tell us what happened, in your own words</label>
+        <textarea id="qAnswer" class="q-answer" placeholder="e.g. My package shows delivered on Tuesday but I never got it. Order #A123, no photo left...">${esc((state.answers[state.current] && state.answers[state.current].value) || "")}</textarea>
+
+        <p class="q-pick-label">Or tap the option that fits best:</p>
+        <div class="options">${options}</div>
+      </div>
+
+      <div class="flow-actions">
+        <button class="btn btn-quiet" data-action="back" type="button">← Back</button>
+        <button class="btn btn-primary" data-action="next" type="button">Next →</button>
+        <button class="btn btn-quiet" data-action="home" type="button">Exit</button>
+      </div>
+    </section>
+  `;
+  const qa = $("#qAnswer");
+  if (qa) qa.addEventListener("input", () => {
+    state.answers[state.current] = state.answers[state.current] || {};
+    state.answers[state.current].value = qa.value;
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderPlan() {
+  state.screen = "plan";
+  const p = state.problem;
+  const plan = state.plan;
+  const userInputs = state.path
+    .map(id => state.answers[id])
+    .filter(a => a && a.value && a.value.trim())
+    .map(a => a.value.trim());
+  state.messages = buildMessages(plan.comms, userInputs);
+  const shared = state.path
+    .map(id => state.answers[id])
+    .filter(a => a && a.value && a.value.trim())
+    .map(a => `<li>${esc(a.value.trim())}</li>`).join("");
+  const sharedSection = shared ? `
+        <div class="plan-section">
+          <h2><span class="ic">&#9998;</span> What you shared</h2>
+          <ul class="shared">${shared}</ul>
+        </div>` : "";
+
+  const steps = plan.steps.map((s, i) => `
+    <div class="step">
+      <div class="step-num">${i + 1}</div>
+      <div>
+        <h3>${esc(s.title)}</h3>
+        <p>${esc(s.detail)}</p>
+        <ul class="checklist">
+          ${s.checklist.map(c => `<li data-action="check"><span class="box" aria-hidden="true"></span><span>${esc(c)}</span></li>`).join("")}
+        </ul>
+      </div>
+    </div>`).join("");
+
+  const evidence = (plan.evidence || []).map(e => `<span class="pill">${esc(e)}</span>`).join("");
+  const contacts = (plan.contacts || []).map(c => `
+    <div class="contact-row"><span class="who">${esc(c.who)}</span><span class="what">${esc(c.what)}</span></div>`).join("");
+
+  const timeline = plan.steps.map((s, i) => `
+    <div class="tl-item"><span class="tl-dot">${i + 1}</span>
+      <div class="tl-label">${esc(s.title)}</div>
+      <div class="tl-text">${esc(s.detail)}</div></div>`).join("");
+
+  app.innerHTML = `
+    <section class="plan-wrap fade-in">
+      <div id="planView">
+        <p class="plan-teaser">Free journey &middot; Premium unlocks all 20+ downloadable PDF guides and the deeper journeys.</p>
+        <div class="plan-summary">
+          <p class="ps-eyebrow">${esc(p.emoji)} ${esc(p.title)} · Your action plan</p>
+          <h1>${esc(plan.summary.split(".")[0])}.</h1>
+          <p>${esc(plan.summary)}</p>
+        </div>
+
+        ${sharedSection}
+
+        <div class="plan-section">
+          <h2><span class="ic">✓</span> Next steps</h2>
+          <div class="steps">${steps}</div>
+        </div>
+
+        <div class="plan-section">
+          <h2><span class="ic">🗂</span> What to gather</h2>
+          <div class="pill-list">${evidence}</div>
+        </div>
+
+        <div class="plan-section">
+          <h2><span class="ic">📞</span> Who to contact</h2>
+          ${contacts}
+        </div>
+
+        <div class="plan-section">
+          <h2><span class="ic">↩</span> If the first attempt fails</h2>
+          <div class="fallback"><strong>Backup move:</strong> ${esc(plan.fallback)}</div>
+        </div>
+
+        <div class="plan-section">
+          <h2><span class="ic">🧭</span> Your step-by-step timeline</h2>
+          <div class="timeline">${timeline}</div>
+        </div>
+
+        <div class="result-actions plan-actions-print">
+          <button class="btn btn-primary" data-action="goto-letters" type="button">Your letters →</button>
+          <button class="btn btn-ghost" data-action="download" type="button">Save summary</button>
+          <button class="btn btn-quiet" data-action="back" type="button">← Edit answers</button>
+          <button class="btn btn-quiet" data-action="home" type="button">Start a new problem</button>
+        </div>
+      </div>
+
+      <div id="lettersView" style="display:none">
+        <div class="block">
+          <h2 class="block-h">Three letters for you</h2>
+          <p class="q-sub">We drafted three versions from your answers. Pick the one you like best.</p>
+          <div id="lettersOut" class="letters"></div>
+        </div>
+        <div class="result-actions plan-actions-print">
+          <button class="btn btn-primary" data-action="print" type="button">Print / Save as PDF</button>
+          <button class="btn btn-ghost" data-action="copy-letter" type="button">Copy letter</button>
+          <button class="btn btn-ghost" data-action="download" type="button">Download .txt</button>
+          <button class="btn btn-quiet" data-action="goto-plan" type="button">← Back to plan</button>
+          <button class="btn btn-quiet" data-action="home" type="button">Start a new problem</button>
+        </div>
+
+        <div class="premium-upsell">
+          <p class="ps-eyebrow">NEXTMOVE Premium</p>
+          <h2>Get the full NEXTMOVE system</h2>
+          <p class="pu-sub">You just built a personalized plan and three ready-to-send letters. Go further with everything unlocked.</p>
+          <ul class="pu-benefits">
+            <li><span class="tick">&#10003;</span> All 20+ downloadable PDF guides</li>
+            <li><span class="tick">&#10003;</span> 8 deeper Premium journeys &mdash; charges, tough conversations, unresponsive companies &amp; more</li>
+            <li><span class="tick">&#10003;</span> New journeys added over time</li>
+            <li><span class="tick">&#10003;</span> Cancel anytime &mdash; keep what you've downloaded</li>
+          </ul>
+          <div class="pu-toggle" role="group" aria-label="Billing period">
+            <button class="pu-opt active" data-action="pu-toggle" data-plan="monthly" type="button">Monthly &middot; $9.99/mo</button>
+            <button class="pu-opt" data-action="pu-toggle" data-plan="yearly" type="button">Yearly &middot; $79.99/yr <span class="pu-save">save ~4 months</span></button>
+          </div>
+          <button class="btn btn-primary btn-block pu-cta" id="puCta" data-action="go-checkout" type="button">Get Premium &mdash; $9.99/mo</button>
+          <p class="pu-demo"><button class="btn btn-ghost btn-sm" data-action="premium-demo" type="button">Explore in demo mode</button></p>
+        </div>
+      </div>
+    </section>
+  `;
+  wireLetters();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function wireLetters() {
+  const out = $("#lettersOut");
+  if (!out) return;
+  const meta = [["friendly","Friendly","Warm and collaborative"],["professional","Professional","Clear and neutral"],["firm","Firm","Direct and assertive"]];
+  out.innerHTML = meta.map(m => `
+    <div class="letter ${state.tone === m[0] ? "selected" : ""}" data-tone="${m[0]}">
+      <div class="ltr-head"><span class="ltr-badge">${m[1]}</span><span class="ltr-tag">${m[2]}</span></div>
+      <div class="ltr-body">${esc(state.messages[m[0]])}</div>
+      <button class="btn btn-ghost ltr-pick" data-action="pick-tone" data-tone="${m[0]}" type="button">${state.tone === m[0] ? "Selected \u2713" : "Choose this letter"}</button>
+    </div>`).join("");
+}
+
+function showLetters() {
+  const pv = $("#planView"), lv = $("#lettersView");
+  if (pv) pv.style.display = "none";
+  if (lv) lv.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showPlan() {
+  const pv = $("#planView"), lv = $("#lettersView");
+  if (pv) pv.style.display = "block";
+  if (lv) lv.style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function copyChosen(btn) {
+  const text = (state.messages && state.messages[state.tone]) || "";
+  copyText(text).then(ok => {
+    if (btn) { btn.textContent = ok ? "Copied!" : "Press Ctrl/Cmd+C"; setTimeout(() => { btn.textContent = "Copy letter"; }, 1500); }
+  });
+}
+
+function planCheckoutUrl() {
+  const p = (typeof state !== "undefined" && state && state.billing) || "monthly";
+  return p === "yearly" ? CONFIG.payhipYearly : CONFIG.payhipMonthly;
+}
+function goPremium() {
+  openPremium(state.problem);
+}
+
+function puToggle(plan) {
+  if (state) state.billing = plan;
+  const wrap = document.querySelector(".pu-toggle");
+  if (!wrap) return;
+  wrap.querySelectorAll(".pu-opt").forEach(b => b.classList.toggle("active", b.dataset.plan === plan));
+  const cta = $("#puCta");
+  if (cta) cta.textContent = plan === "yearly" ? "Get Premium \u2014 $79.99/yr" : "Get Premium \u2014 $9.99/mo";
+}
+
+/* ============================ ACTIONS ============================ */
+
+function startProblem(id) {
+  const p = findProblem(id);
+  if (!p) return;
+  state.problem = p; // set early so premium unlock can resume the right journey
+  if (p.premium && !premiumUnlocked) { openPremium(p); return; }
+  state.path = [p.start];
+  state.current = p.start;
+  state.answers = {};
+  state.plan = null;
+  renderFlow();
+}
+
+function choose(nextId) {
+  const node = state.problem.nodes[nextId];
+  if (!node) return;
+  if (node.type === "plan") {
+    state.plan = node;
+    renderPlan();
+  } else {
+    state.path.push(nextId);
+    state.current = nextId;
+    renderFlow();
+  }
+}
+
+function goBack() {
+  if (state.screen === "plan") {
+    // back to the last question
+    state.plan = null;
+    renderFlow();
+    return;
+  }
+  if (state.screen === "flow") {
+    state.path.pop();
+    if (state.path.length === 0) { renderHome(); return; }
+    state.current = state.path[state.path.length - 1];
+    renderFlow();
+  }
+}
+
+function setTone(tone) {
+  state.tone = tone;
+  document.querySelectorAll(".tone-tab").forEach(b => b.classList.toggle("active", b.dataset.tone === tone));
+  const ta = $("#commsText");
+  if (ta && state.messages) ta.value = state.messages[tone];
+}
+
+function copyMessage() {
+  const ta = $("#commsText");
+  if (!ta) return;
+  const text = ta.value;
+  copyText(text).then(ok => {
+    const hint = $("#copyHint");
+    if (hint) { hint.textContent = ok ? "Copied!" : "Press Ctrl/Cmd+C to copy"; setTimeout(() => { hint.textContent = ""; }, 2000); }
+  });
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return true;
+  } catch (e) { return false; }
+}
+
+function downloadSummary() {
+  const p = state.problem, plan = state.plan;
+  const msg = (state.messages && state.messages[state.tone]) || "";
+  const lines = [];
+  lines.push("NEXTMOVE — Action Plan");
+  lines.push("by " + CONFIG.brand);
+  lines.push("Situation: " + p.title);
+  lines.push("");
+  lines.push(plan.summary);
+  lines.push("");
+  lines.push("NEXT STEPS");
+  plan.steps.forEach((s, i) => {
+    lines.push((i + 1) + ". " + s.title);
+    lines.push("   " + s.detail);
+    s.checklist.forEach(c => lines.push("   [ ] " + c));
+  });
+  lines.push("");
+  lines.push("WHAT TO GATHER");
+  (plan.evidence || []).forEach(e => lines.push(" - " + e));
+  lines.push("");
+  lines.push("WHO TO CONTACT");
+  (plan.contacts || []).forEach(c => lines.push(" - " + c.who + ": " + c.what));
+  lines.push("");
+  lines.push("IF THE FIRST ATTEMPT FAILS");
+  lines.push(" " + plan.fallback);
+  lines.push("");
+  lines.push("MESSAGE TO SEND (" + state.tone + ")");
+  lines.push(msg);
+  lines.push("");
+  lines.push("General information only — not legal, financial, or professional advice.");
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "NEXTMOVE-" + p.id + "-plan.txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 120);
+}
+
+/* --------------------------- Premium --------------------------- */
+function openPremium(problem) {
+  const benefits = [
+    "All 8 problem-solving journeys, including unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems.",
+    "New journeys added over time — your membership unlocks them automatically.",
+    "The same personalized plans, checklists, and send-ready messages across every situation.",
+    "Cancel anytime; keep what you've downloaded."
+  ];
+  const payhipBtn = CONFIG.payhipUrl
+    ? `<a class="btn btn-primary btn-block" href="${esc(planCheckoutUrl())}" target="_blank" rel="noopener">Get NEXTMOVE Premium</a>`
+    : `<button class="btn btn-primary btn-block" data-action="premium-note" type="button">Get NEXTMOVE Premium</button>
+       <p class="note">Set <code>CONFIG.payhipUrl</code> in <code>js/app.js</code> to link your Payhip membership or checkout.</p>`;
+
+  modalRoot.innerHTML = `
+    <div class="modal-overlay" data-action="modal-overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="NEXTMOVE Premium">
+        <p class="section-eyebrow">NEXTMOVE Premium</p>
+        <h2>Unlock the harder situations</h2>
+        <p class="price-line">${money(CONFIG.pricing.monthly)}/mo · ${money(CONFIG.pricing.yearly)}/yr · Add-on guides ${money(CONFIG.pricing.extra)} each</p>
+        <p>This journey is part of NEXTMOVE Premium. Members get every journey, plus new ones as we add them.</p>
+        <ul class="benefit-list">
+          ${benefits.map(b => `<li><span class="tick">✓</span><span>${esc(b)}</span></li>`).join("")}
+        </ul>
+        ${payhipBtn}
+        <div class="close-row" style="justify-content:space-between">
+          <button class="btn btn-ghost" data-action="premium-demo" type="button">Explore in demo mode</button>
+          <button class="btn btn-quiet" data-action="modal-close" type="button">Close</button>
+        </div>
+        <p class="note" style="margin-top:14px">Already a member? Enter your access code:</p>
+        <input type="text" id="accessCode" placeholder="Access code" autocomplete="off" />
+        <div class="close-row">
+          <button class="btn btn-primary" data-action="premium-code" type="button">Unlock with code</button>
+        </div>
+        <p id="codeMsg" class="note"></p>
+      </div>
+    </div>`;
+}
+
+function unlockPremium(demo) {
+  premiumUnlocked = true;
+  try { localStorage.setItem("nm_premium", "1"); } catch (e) {}
+  clearModal();
+  renderHome();
+  if (demo) {
+    // after returning home, start the premium problem the user clicked
+    if (state._pendingPremium) { const id = state._pendingPremium; state._pendingPremium = null; startProblem(id); }
+  }
+}
+
+/* ---------------------------- Modals ---------------------------- */
+function openModal(kind) {
+  if (kind === "privacy") {
+    modalRoot.innerHTML = `
+      <div class="modal-overlay" data-action="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Privacy and disclaimer">
+          <h2>Privacy &amp; disclaimer</h2>
+          <p><strong>Your data stays on your device.</strong> NEXTMOVE runs entirely in your browser. The answers you type and the plans you generate are not uploaded to any server, and we do not use paid analytics, databases, or trackers.</p>
+          <p><strong>Informational only.</strong> NEXTMOVE provides general guidance and suggested steps. It is not legal, financial, medical, tax, or professional advice, and does not guarantee any outcome. Rules differ by location and situation — check what applies to you and, where appropriate, consult a qualified professional.</p>
+          <p><strong>Messages are templates.</strong> The messages NEXTMOVE generates are starting points. Review and adjust them for your situation before sending, and never share sensitive personal or financial details you don't intend to.</p>
+          <div class="close-row"><button class="btn btn-primary" data-action="modal-close" type="button">Got it</button></div>
+        </div>
+      </div>`;
+  } else if (kind === "how") {
+    modalRoot.innerHTML = `
+      <div class="modal-overlay" data-action="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="How it works">
+          <h2>How NEXTMOVE works</h2>
+          <p><strong>1. Pick a situation.</strong> Start with any journey from the home screen — free ones are open to everyone.</p>
+          <p><strong>2. Answer a few questions.</strong> NEXTMOVE asks only what matters for your case and changes the next question based on your answer.</p>
+          <p><strong>3. Get your next move.</strong> You'll see a numbered action plan, a checklist of what to gather, who to contact, a backup step if the first attempt fails, and a message you can send in a tone you choose.</p>
+          <p>You can print the plan or download it as a text file. Nothing leaves your device.</p>
+          <div class="close-row"><button class="btn btn-primary" data-action="modal-close" type="button">Got it</button></div>
+        </div>
+      </div>`;
+  }
+}
+
+/* --------------------------- Delegation --------------------------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-action]");
+  if (!t) return;
+  const action = t.dataset.action;
+
+  switch (action) {
+    case "home": renderHome(); break;
+    case "how": openModal("how"); break;
+    case "privacy": openModal("privacy"); break;
+    case "start": startProblem(t.dataset.id); break;
+    case "select-option": {
+      const nextId = t.dataset.next;
+      state.answers[state.current] = state.answers[state.current] || {};
+      state.answers[state.current].label = t.dataset.label;
+      state.answers[state.current].next = nextId;
+      const opts = document.querySelectorAll(".options .option");
+      for (let i = 0; i < opts.length; i++) opts[i].classList.toggle("selected", opts[i].dataset.next === nextId);
+      break;
+    }
+    case "next": {
+      state.answers[state.current] = state.answers[state.current] || {};
+      const nd = state.problem.nodes[state.current];
+      const nxt = (state.answers[state.current] && state.answers[state.current].next)
+        || (nd.options && nd.options[0] && nd.options[0].next);
+      if (nxt) choose(nxt);
+      break;
+    }
+    case "back": goBack(); break;
+    case "goto-letters": showLetters(); break;
+    case "goto-plan": showPlan(); break;
+    case "pick-tone": {
+      state.tone = t.dataset.tone;
+      const out = $("#lettersOut");
+      if (out) {
+        out.querySelectorAll(".letter").forEach(c => { c.classList.remove("selected"); c.querySelector(".ltr-pick").textContent = "Choose this letter"; });
+        const card = out.querySelector('.letter[data-tone="' + state.tone + '"]');
+        if (card) { card.classList.add("selected"); card.querySelector(".ltr-pick").textContent = "Selected \u2713"; }
+      }
+      break;
+    }
+    case "copy-letter": copyChosen(t); break;
+    case "print": window.print(); break;
+    case "download": downloadSummary(); break;
+    case "go-premium": goPremium(); break;
+    case "go-checkout": window.open(planCheckoutUrl(), "_blank", "noopener"); break;
+    case "pu-toggle": puToggle(t.dataset.plan); break;
+
+    case "modal-close": clearModal(); break;
+    case "modal-overlay":
+      if (e.target === t) clearModal(); // click outside closes
+      break;
+
+    case "premium-demo":
+      state._pendingPremium = state.problem ? state.problem.id : null;
+      unlockPremium(true);
+      break;
+    case "premium-code": {
+      const code = ($("#accessCode") || {}).value || "";
+      const msg = $("#codeMsg");
+      if (code.trim().toUpperCase() === CONFIG.premiumAccessCode.toUpperCase()) {
+        if (msg) msg.textContent = "Code accepted — unlocking Premium.";
+        state._pendingPremium = state.problem ? state.problem.id : null;
+        setTimeout(() => unlockPremium(true), 400);
+      } else if (msg) {
+        msg.textContent = "That code wasn't recognized. Try 'Explore in demo mode', or get a membership.";
+      }
+      break;
+    }
+    case "premium-note": {
+      const note = t.parentElement.querySelector(".note");
+      if (note) note.style.color = "var(--amber-deep)";
+      break;
+    }
+  }
+
+  // checklist toggling (separate from data-action switch above)
+  const li = e.target.closest(".checklist li");
+  if (li && li.dataset.action === "check") li.classList.toggle("done");
+});
+
+/* ----------------------------- Init ----------------------------- */
+$("#year").textContent = new Date().getFullYear();
+$("#brandLink").addEventListener("click", (e) => { e.preventDefault(); renderHome(); });
+$("#howItWorksBtn").addEventListener("click", () => openModal("how"));
+$("#privacyBtn").addEventListener("click", () => openModal("privacy"));
+
+renderHome();
+
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b31a7d0f4a8ea6',t:'MTc5NzQ4MDg5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b31a7d0f4a8ea6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
