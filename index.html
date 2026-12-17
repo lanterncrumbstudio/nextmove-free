@@ -1009,7 +1009,8 @@ h1, h2, h3, h4 {
 .modal p { color: var(--ink-soft); margin: 0 0 12px; font-size: 14.5px; }
 .modal .close-row { display: flex; justify-content: flex-end; margin-top: 16px; gap: 10px; flex-wrap: wrap; }
 .modal .modal-label { display: block; font-weight: 600; font-size: 13.5px; color: var(--ink); margin: 14px 0 6px; }
-.modal input[type="text"] {
+.modal input[type="text"],
+.modal input[type="email"] {
   width: 100%;
   font: inherit;
   padding: 12px 14px;
@@ -1018,7 +1019,8 @@ h1, h2, h3, h4 {
   background: #FFFBF4;
   color: var(--ink);
 }
-.modal input[type="text"]:focus { outline: 2px solid var(--amber-soft); border-color: var(--amber); }
+.modal input[type="text"]:focus,
+.modal input[type="email"]:focus { outline: 2px solid var(--amber-soft); border-color: var(--amber); }
 .modal .note { font-size: 13px; color: var(--ink-faint); margin-top: 8px; }
 .modal .note.err { color: var(--danger); font-weight: 600; }
 .modal .note.ok { color: var(--success); font-weight: 600; }
@@ -1148,8 +1150,8 @@ h1, h2, h3, h4 {
      Travel Disruption:           https://lanterncrumbstudio.com/b/6fJIG
      Repair & Service Dispute:    https://lanterncrumbstudio.com/b/5B0CG
      Moving & Housing Transition: https://lanterncrumbstudio.com/b/xUALO
-   NOTE: Client-side access codes (like "NEXTMOVE") are a convenience
-   gate, not hard security — anyone who views page source can read them.
+   Premium journey definitions are served only by the authenticated API;
+   never add them to this public file.
    ===================================================================== */
 
 const CONFIG = {
@@ -1157,10 +1159,10 @@ const CONFIG = {
   payhipUrl: "https://lanterncrumbstudio.com/b/FDQcb",
   payhipMonthly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=YLBNgLleGK",
   payhipYearly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=yZGjQqxNBN",
-  premiumAccessCode: "NEXTMOVE",
+  // Replace with the deployed private membership Worker URL before publishing.
+  premiumApiUrl: "https://YOUR-WORKER-SUBDOMAIN.workers.dev",
   currency: "USD",
-  pricing: { monthly: 9.99, yearly: 79.99, extra: 4.99 },
-  storageKey: "nm_premium"
+  pricing: { monthly: 9.99, yearly: 79.99, extra: 4.99 }
 };
 
 /* =====================================================================
@@ -1594,470 +1596,6 @@ const NEXTMOVE_PROBLEMS = [
         }
       }
     }
-  },
-
-  /* ========================== NEXTMOVE+ ========================== */
-  {
-    id: "unexpected_charge",
-    title: "Unexpected charges",
-    emoji: "⚠️",
-    tagline: "Make sense of a charge you don't recognize, that's too high, or that keeps returning.",
-    premium: true,
-    start: "kind",
-    nodes: {
-      kind: {
-        type: "question",
-        title: "What kind of charge is it?",
-        question: "This changes who you contact first.",
-        placeholder: "e.g. $42.50 from 'ACME BILLING' on June 12 — I don't recall purchasing anything for that amount...",
-        options: [
-          { label: "A charge I don't recognize at all", value: "unknown", next: "plan_charge_unknown" },
-          { label: "A higher amount than expected", value: "amount", next: "plan_charge_amount" },
-          { label: "A recurring subscription I thought I cancelled", value: "recurring", next: "proof_recurring" }
-        ]
-      },
-      proof_recurring: {
-        type: "question",
-        title: "Do you have proof you cancelled?",
-        question: "Proof decides how firmly you act.",
-        placeholder: "e.g. Cancelled on April 28 (confirmation attached), billed again on May 28...",
-        options: [
-          { label: "Yes, I have confirmation", value: "yes", next: "plan_charge_recurring_proof" },
-          { label: "No / not sure", value: "no", next: "plan_charge_recurring_noproof" }
-        ]
-      },
-      plan_charge_unknown: {
-        type: "plan",
-        headline: "Identify the merchant before escalating.",
-        summary: "An unfamiliar charge could be a parent company's billing name, a household member's order, or fraud. Rule out harmless causes before disputing.",
-        steps: [
-          { title: "Identify the merchant", detail: "Search the exact descriptor online and check with anyone who shares the card.", checklist: ["Search the charge descriptor online", "Ask household or joint cardholders", "Match the amount and date against recent orders"] },
-          { title: "Check for a trial conversion", detail: "Many mystery charges are free trials that rolled into paid plans.", checklist: ["Search email for the merchant name", "Check for trial start notices"] },
-          { title: "Contact the merchant, then your bank", detail: "Ask the merchant to explain or reverse it; if they won't help, dispute it with your card issuer.", checklist: ["Message the merchant", "Open a card dispute if unresolved"] }
-        ],
-        evidence: ["Statement screenshot", "Charge descriptor, amount & date", "Any related emails"],
-        contacts: [{ who: "Merchant first, then card issuer", what: "Explains, reverses, or disputes the charge." }],
-        fallback: "If you suspect unauthorized use or fraud, report the card as compromised right away and request a replacement.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Billing Support",
-          situation: "I do not recognize a charge from your company on my recent statement.",
-          facts: ["I have no matching order or receipt on file for this transaction"],
-          demand: "Please clarify what this charge is for or reverse it."
-        }
-      },
-      plan_charge_amount: {
-        type: "plan",
-        headline: "Pinpoint the exact line-item difference.",
-        summary: "A higher-than-expected amount is often tax, a tip, currency conversion, or an added fee. Pin down the gap before reaching out.",
-        steps: [
-          { title: "Break down the total", detail: "Compare your receipt or order confirmation to the posted charge.", checklist: ["Compare expected vs actual total", "Check tax, fees, or tip", "Check for currency conversion"] },
-          { title: "Raise the specific difference", detail: "Point to the exact line item or overcharge.", checklist: ["State the exact discrepancy", "Attach the original receipt"] },
-          { title: "Request a correction", detail: "Ask for a refund of the overcharged amount.", checklist: ["Request refund of the difference", "Keep their written reply"] }
-        ],
-        evidence: ["Receipt or order summary", "Statement screenshot", "Expected vs actual breakdown"],
-        contacts: [{ who: "The merchant", what: "Corrects billing errors." }],
-        fallback: "If they won't fix a clear billing error, dispute the overcharged difference with your card issuer.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Billing Support",
-          situation: "I was charged more than the amount shown on my receipt or order summary.",
-          facts: ["I have compared the posted charge against my receipt and identified a discrepancy"],
-          demand: "Please explain the extra amount or refund the overcharge."
-        }
-      },
-      plan_charge_recurring_proof: {
-        type: "plan",
-        headline: "Send your cancellation proof and demand a reversal.",
-        summary: "You cancelled and were charged again. With confirmation in hand, ask them to reverse the charge and confirm the account is closed.",
-        steps: [
-          { title: "Send the proof with the new charge", detail: "Attach your cancellation confirmation alongside the latest charge date and amount.", checklist: ["Attach cancellation confirmation", "Include new charge date and amount"] },
-          { title: "Request a refund", detail: "Ask them to reverse the payment and confirm no further renewals are queued.", checklist: ["Request refund in writing", "Ask for written confirmation that billing is stopped"] },
-          { title: "Dispute if needed", detail: "Take both documents to your card issuer if they refuse.", checklist: ["Open a card dispute", "Include cancellation proof and statement"] }
-        ],
-        evidence: ["Cancellation confirmation", "New charge receipt or statement", "Account email"],
-        contacts: [{ who: "Merchant, then card issuer", what: "Refunds the erroneous charge." }],
-        fallback: "Card issuers generally side with a documented cancellation made before the billing date.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Billing Support",
-          situation: "I cancelled my subscription and have confirmation, yet I was charged again.",
-          facts: ["My cancellation confirmation and the subsequent charge details are ready to share"],
-          demand: "Please refund the charge taken after cancellation and confirm billing has permanently stopped."
-        }
-      },
-      plan_charge_recurring_noproof: {
-        type: "plan",
-        headline: "Cancel again in writing to stop future billing.",
-        summary: "Without earlier confirmation, create a dated paper trail today: cancel in your account, email backup notice, and watch the next billing date.",
-        steps: [
-          { title: "Cancel and screenshot", detail: "Complete the in-app flow and capture confirmation.", checklist: ["Cancel inside account settings", "Screenshot the confirmation"] },
-          { title: "Email as backup", detail: "Send a written cancellation request the same day.", checklist: ["Send written notice", "Record the date"] },
-          { title: "Watch the next billing date", detail: "If another charge hits, you now have proof to dispute it.", checklist: ["Mark the next billing date", "Save all correspondence"] }
-        ],
-        evidence: ["Screenshot of cancellation", "Written cancellation request", "Plan name"],
-        contacts: [{ who: "The merchant", what: "Processes the cancellation." }],
-        fallback: "If it charges again, dispute it with your new proof of cancellation.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Billing Support",
-          situation: "I tried to cancel earlier and was charged again, so I am confirming cancellation in writing now.",
-          facts: ["I have no earlier confirmation on file and want a clear record from today"],
-          demand: "Please cancel the subscription immediately, confirm in writing, and review the latest charge for a refund."
-        }
-      }
-    }
-  },
-
-  {
-    id: "difficult_conversation",
-    title: "Difficult conversations",
-    emoji: "💬",
-    tagline: "Find the right words for a tense talk with a boss, partner, friend, or roommate.",
-    premium: true,
-    start: "who",
-    nodes: {
-      who: {
-        type: "question",
-        title: "Who do you need to talk to?",
-        question: "The relationship shapes the tone and the best channel.",
-        placeholder: "e.g. My manager keeps sending late-night messages expecting instant replies...",
-        options: [
-          { label: "A manager or boss", value: "boss", next: "goal" },
-          { label: "A partner, family member, or roommate", value: "personal", next: "goal" },
-          { label: "A friend", value: "friend", next: "goal" }
-        ]
-      },
-      goal: {
-        type: "question",
-        title: "What do you want from the conversation?",
-        question: "Name the outcome so your message stays focused.",
-        placeholder: "e.g. I want to agree on quiet hours after 9 PM without making things tense...",
-        options: [
-          { label: "Set or hold a boundary", value: "boundary", next: "plan_conv_boundary" },
-          { label: "Request a change in behavior", value: "change", next: "plan_conv_change" },
-          { label: "Deliver difficult news", value: "news", next: "plan_conv_news" },
-          { label: "Resolve a conflict", value: "conflict", next: "plan_conv_conflict" }
-        ]
-      },
-      plan_conv_boundary: {
-        type: "plan",
-        headline: "State the boundary calmly and specifically.",
-        summary: "Boundary conversations work best when they're specific, calm, and about your needs — not the other person's character.",
-        steps: [
-          { title: "Name the boundary clearly", detail: "State the behavior and the limit in one or two plain sentences.", checklist: ["Write the boundary as one clear sentence", "Focus on the behavior, not the person"] },
-          { title: "Lead with the relationship", detail: "Open by valuing the relationship so it doesn't feel like an attack.", checklist: ["Draft a calm, respectful opener", "Share briefly why this matters"] },
-          { title: "Plan your follow-through", detail: "Decide quietly what you'll do if the boundary isn't respected — mention it only if needed.", checklist: ["Decide your own next step", "Keep it proportionate and realistic"] },
-          { title: "Choose the right channel", detail: "In person or by call for close relationships; written for a calm record at work.", checklist: ["Pick a quiet time and place", "Or send a brief written note first"] }
-        ],
-        evidence: ["Your one-sentence boundary", "One or two concrete examples", "Your preferred time or channel"],
-        contacts: [{ who: "The person involved", what: "The conversation partner." }],
-        fallback: "If they react defensively, pause, restate the boundary once calmly, and offer to revisit later.",
-        comms: {
-          mode: "personal",
-          recipientLabel: "[Name]",
-          situation: "I'd like to talk about a boundary I need to set.",
-          facts: ["I value our relationship and want to be open about what works for me"],
-          demand: "I'd really appreciate us respecting this limit."
-        }
-      },
-      plan_conv_change: {
-        type: "plan",
-        headline: "Make a concrete request using 'I' statements.",
-        summary: "Asking someone to change a habit lands better as a specific request with 'I' statements instead of labels or blame.",
-        steps: [
-          { title: "Use an 'I' statement", detail: "Describe the impact on you rather than judging their intent.", checklist: ["Draft: 'When this happens, I feel / notice...'", "Remove blame words"] },
-          { title: "Make a specific ask", detail: "Name the exact change you'd like instead of something vague.", checklist: ["State the exact change you want", "Give a simple example"] },
-          { title: "Invite their view", detail: "Ask what they think and whether the adjustment feels workable.", checklist: ["Ask an open question", "Listen fully before responding"] }
-        ],
-        evidence: ["Your 'I' statement", "One concrete request", "A workable timeframe"],
-        contacts: [{ who: "The person involved", what: "The conversation partner." }],
-        fallback: "If they can't or won't make the change, decide calmly what boundary or adjustment you need to make for yourself.",
-        comms: {
-          mode: "personal",
-          recipientLabel: "[Name]",
-          situation: "I'd like to ask for a small change in how we've been handling things.",
-          facts: ["Sharing this directly matters to me so we stay on the same page"],
-          demand: "Could we try making this adjustment and check back in after a week or two?"
-        }
-      },
-      plan_conv_news: {
-        type: "plan",
-        headline: "Lead with clarity, kindness, and next steps.",
-        summary: "Delivering hard news is about clarity, empathy, and giving the other person room to react.",
-        steps: [
-          { title: "Lead with the news", detail: "Don't bury it — state it plainly and early.", checklist: ["Write your core message in 1–2 sentences", "Keep it direct but kind"] },
-          { title: "Acknowledge the impact", detail: "Show you understand how it affects them without making promises you can't keep.", checklist: ["Acknowledge their feelings", "Avoid false reassurance"] },
-          { title: "Offer clear next steps", detail: "Give a calm 'what happens next' so they aren't left guessing.", checklist: ["Outline immediate next steps", "Offer time to talk once it settles"] }
-        ],
-        evidence: ["The core message", "Key facts only", "Clear next steps"],
-        contacts: [{ who: "The person involved", what: "The conversation partner." }],
-        fallback: "If emotions run high, give them space and offer a set time to continue the conversation.",
-        comms: {
-          mode: "personal",
-          recipientLabel: "[Name]",
-          situation: "I have some difficult news to share, and I wanted you to hear it from me directly.",
-          facts: ["I understand this may be hard to take in and want to be honest about where things stand"],
-          demand: "Take whatever time you need, and let me know when you'd like to talk through next steps."
-        }
-      },
-      plan_conv_conflict: {
-        type: "plan",
-        headline: "Find common ground and agree on one small step.",
-        summary: "Resolving conflict is less about winning and more about finding the smallest practical step you can both accept.",
-        steps: [
-          { title: "State your view without attacking", detail: "Share your perspective using 'I', then invite theirs.", checklist: ["Write your perspective briefly", "Plan to listen before replying"] },
-          { title: "Find the shared interest", detail: "Name something you both care about, even loosely.", checklist: ["Identify common ground", "Say it out loud"] },
-          { title: "Propose a small next step", detail: "Suggest one concrete, low-risk action to move forward.", checklist: ["Propose one step", "Agree on who does what and when"] }
-        ],
-        evidence: ["Your perspective (1 short paragraph)", "One shared goal", "One proposed next step"],
-        contacts: [{ who: "The person involved", what: "The conversation partner." }],
-        fallback: "If you hit a stalemate, agree to cool off and pick a specific time to revisit.",
-        comms: {
-          mode: "personal",
-          recipientLabel: "[Name]",
-          situation: "I'd like to work through what happened between us.",
-          facts: ["I want to hear your side too so we can clear the air"],
-          demand: "Would you be open to talking briefly and agreeing on a small next step forward?"
-        }
-      }
-    }
-  },
-
-  {
-    id: "unresponsive_company",
-    title: "Unresponsive companies",
-    emoji: "📭",
-    tagline: "Get a reply when a business goes silent after you reached out.",
-    premium: true,
-    start: "tried",
-    nodes: {
-      tried: {
-        type: "question",
-        title: "What have you already tried?",
-        question: "This tells you the next escalation level.",
-        placeholder: "e.g. Sent two emails to support on May 2 and May 9 about ticket #773 with zero reply...",
-        options: [
-          { label: "Only email so far", value: "email", next: "plan_unresp_email" },
-          { label: "Email and calls, no reply", value: "calls", next: "plan_unresp_calls" },
-          { label: "Social media DM or comment", value: "social", next: "plan_unresp_social" }
-        ]
-      },
-      plan_unresp_email: {
-        type: "plan",
-        headline: "Send a dated follow-up and add a second channel.",
-        summary: "A single email is easy to miss. Send a crisp follow-up with a deadline and open a second channel.",
-        steps: [
-          { title: "Send a clear, dated follow-up", detail: "Use a specific subject line and state what you need and by when.", checklist: ["Write a clear subject line with your order or ticket #", "State the ask and deadline", "Reference your prior message date"] },
-          { title: "Add a second channel", detail: "Try phone support or the web portal so it isn't stuck in one inbox.", checklist: ["Call during business hours", "Or submit via the support portal"] },
-          { title: "Set a follow-up date", detail: "If there's no reply by your deadline, move to a formal escalation.", checklist: ["Mark the deadline on your calendar", "Prepare your next step"] }
-        ],
-        evidence: ["Prior email thread", "Your follow-up copy", "Reference or order number"],
-        contacts: [{ who: "The company's support team", what: "Owns the initial response." }],
-        fallback: "If still silent, escalate to a formal complaints email, card dispute, or consumer agency.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Customer Support",
-          situation: "I emailed earlier about this issue and have not yet received a reply.",
-          facts: ["I have kept my original message and reference details on file"],
-          demand: "Please respond by [date] with a status update and next steps."
-        }
-      },
-      plan_unresp_calls: {
-        type: "plan",
-        headline: "Send a written escalation with a firm deadline.",
-        summary: "No reply after both emails and calls means it's time for a written escalation with a dated log, a firm deadline, and your next move.",
-        steps: [
-          { title: "Send a written escalation", detail: "Summarize your attempts, set a firm deadline, and note the step you'll take next.", checklist: ["List the dates you reached out", "Set a clear response deadline", "Name your next step (dispute or formal complaint)"] },
-          { title: "Use a formal channel", detail: "A dedicated complaints address or executive contact carries more weight than general support.", checklist: ["Find the formal complaints email or portal", "Send your summary there"] },
-          { title: "Prepare the external step", detail: "Know your card-dispute or regulator option before the deadline passes.", checklist: ["Check dispute or regulator timelines", "Gather all screenshots and logs"] }
-        ],
-        evidence: ["Log of attempts (dates & times)", "Reference numbers", "Written escalation copy"],
-        contacts: [{ who: "Complaints team, then card issuer or regulator", what: "Handles escalated unresolved cases." }],
-        fallback: "After your deadline passes, file the chargeback or formal complaint you stated.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Complaints Team",
-          situation: "I have both emailed and called regarding this unresolved issue without receiving a reply.",
-          facts: ["I have documented the dates of each prior contact attempt along with my reference details"],
-          demand: "Please respond with a clear resolution by [date]."
-        }
-      },
-      plan_unresp_social: {
-        type: "plan",
-        headline: "Move the conversation to a recorded private channel.",
-        summary: "Public posts get attention fast, but resolutions need a private, documented record.",
-        steps: [
-          { title: "Reply publicly, move privately", detail: "Post a brief factual note and ask them to continue by email or DM using a reference number.", checklist: ["Write a calm, brief public reply", "Request a private email channel", "Share only non-sensitive reference numbers"] },
-          { title: "Send full context privately", detail: "Email the complete details so you aren't relying on a social thread.", checklist: ["Email the full summary", "Attach relevant evidence"] },
-          { title: "Keep it factual", detail: "Public posts stay online; stick to dates and facts.", checklist: ["Avoid personal attacks", "Keep a screenshot of the thread"] }
-        ],
-        evidence: ["Public post link or screenshot", "Reference number", "Private message copy"],
-        contacts: [{ who: "Social / customer support team", what: "Escalates visible public inquiries." }],
-        fallback: "If social goes nowhere, submit a written complaint and consider a card dispute if money is owed.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Customer Support",
-          situation: "I previously reached out via social media and still need a resolution.",
-          facts: ["I am moving this to email so there is a clear written record"],
-          demand: "Please continue this with me privately and confirm next steps by [date]."
-        }
-      }
-    }
-  },
-
-  {
-    id: "missed_appointment",
-    title: "Missed appointments",
-    emoji: "🗓️",
-    tagline: "Handle a no-show — yours or theirs — without losing money or the relationship.",
-    premium: true,
-    start: "side",
-    nodes: {
-      side: {
-        type: "question",
-        title: "Whose appointment was missed?",
-        question: "This sets the right tone and next step.",
-        placeholder: "e.g. Tuesday 10:30 AM consultation — I waited 30 minutes and nobody joined or called...",
-        options: [
-          { label: "I missed one I booked", value: "me", next: "plan_missed_me" },
-          { label: "A professional or company no-showed on me", value: "them", next: "plan_missed_them" }
-        ]
-      },
-      plan_missed_me: {
-        type: "plan",
-        headline: "Reach out the same day and ask politely to reschedule.",
-        summary: "If you missed an appointment, a prompt, honest note limits fees and keeps the relationship intact.",
-        steps: [
-          { title: "Notify them right away", detail: "Don't wait — a quick same-day message shows good faith.", checklist: ["Send a brief apology today", "Include your original date and time"] },
-          { title: "Ask about the policy", detail: "Check whether a fee applies and politely ask if a first-time courtesy waiver is possible.", checklist: ["Ask about any no-show fee", "Request a courtesy waiver if applicable"] },
-          { title: "Reschedule promptly", detail: "Offer 2–3 concrete times so they can rebook you easily.", checklist: ["Propose 2–3 time slots", "Confirm the new appointment in writing"] }
-        ],
-        evidence: ["Appointment confirmation", "Cancellation / no-show policy", "Copy of your message"],
-        contacts: [{ who: "The provider's office", what: "Handles fees and rebooking." }],
-        fallback: "If a fee still applies, ask politely for a one-time courtesy waiver if you have a good booking history.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Office Team",
-          situation: "I missed my scheduled appointment and apologize for the inconvenience.",
-          facts: ["I would like to get rebooked promptly and appreciate your patience"],
-          demand: "If possible, could any missed-appointment fee be waived as a courtesy, and could we reschedule?"
-        }
-      },
-      plan_missed_them: {
-        type: "plan",
-        headline: "Document the no-show and request a clear remedy.",
-        summary: "If they didn't show up, you can reasonably ask for a refund, credit, or priority reschedule — especially if you prepaid or took time off.",
-        steps: [
-          { title: "Document the no-show", detail: "Note the exact date, time, and that you were present and ready.", checklist: ["Record the date and wait time", "Save your booking confirmation", "Save any call or chat screenshots"] },
-          { title: "Request a remedy", detail: "Ask for a refund, credit, or priority reschedule.", checklist: ["State your preferred remedy", "Mention any booking deposit paid"] },
-          { title: "Escalate if dismissed", detail: "If they brush it off, ask for a manager — or dispute a prepaid fee with your card issuer.", checklist: ["Request a manager review", "Prepare evidence for a dispute if prepaid"] }
-        ],
-        evidence: ["Booking confirmation", "Wait-time notes or call logs", "Receipt for any deposit or cost"],
-        contacts: [{ who: "The provider, then a manager or card issuer", what: "Provides the refund, credit, or rebooking." }],
-        fallback: "If you paid upfront and they refuse a fair remedy, dispute the charge using your booking confirmation and notes.",
-        comms: {
-          mode: "business",
-          recipientLabel: "Office Team",
-          situation: "The scheduled professional or service did not show up for our confirmed appointment.",
-          facts: ["I was present and ready at the scheduled time and have saved my booking details"],
-          demand: "Please arrange a full refund, credit, or priority reschedule and confirm how we can resolve this."
-        }
-      }
-    }
-  },
-
-  {
-    id: "household_problem",
-    title: "Household problems",
-    emoji: "🏠",
-    tagline: "Leaks, breakdowns, pests, and neighbor or landlord disputes — handled in writing.",
-    premium: true,
-    start: "type",
-    nodes: {
-      type: {
-        type: "question",
-        title: "What kind of problem?",
-        question: "Pick the closest match — safety always comes first.",
-        placeholder: "e.g. Steady drip under the kitchen sink starting last night; cabinet wood is starting to swell...",
-        options: [
-          { label: "Leak or water issue", value: "leak", next: "urgency" },
-          { label: "Appliance breakdown", value: "appliance", next: "urgency" },
-          { label: "Pest issue", value: "pest", next: "urgency" },
-          { label: "Dispute with landlord or neighbor", value: "dispute", next: "plan_house_dispute" }
-        ]
-      },
-      urgency: {
-        type: "question",
-        title: "Is it urgent or a safety risk?",
-        question: "If there's immediate danger (gas smell, flooding, electrical fault), act on safety before anything else.",
-        placeholder: "e.g. Water is reaching an outlet / it's contained in a bucket for now...",
-        options: [
-          { label: "Yes — urgent / unsafe", value: "urgent", next: "plan_house_urgent" },
-          { label: "No — inconvenient but safe", value: "safe", next: "plan_house_safe" }
-        ]
-      },
-      plan_house_urgent: {
-        type: "plan",
-        headline: "Protect safety first, then send urgent written notice.",
-        summary: "For urgent or unsafe issues (active leak, gas smell, electrical fault), protect people and property first, then put the notice in writing immediately.",
-        steps: [
-          { title: "Make it safe first", detail: "Shut off water, gas, or power only if it is safe to do so, and leave immediately for danger. Call emergency services if needed.", checklist: ["Turn off the source only if safe", "Evacuate if there is danger", "Call emergency services when needed"] },
-          { title: "Notify the responsible party in writing", detail: "Message your landlord, property manager, or utility right away with the time and details.", checklist: ["Send urgent written notice immediately", "Mark the subject line URGENT", "Record the exact time sent"] },
-          { title: "Document everything", detail: "Take clear photos and keep a log of every call, message, and emergency receipt.", checklist: ["Take clear photos or video", "Log every call and message", "Keep receipts for emergency mitigation"] }
-        ],
-        evidence: ["Photos or video of the hazard", "Written notice", "Time-stamped call/message log", "Receipts for urgent repairs"],
-        contacts: [{ who: "Emergency services / landlord / owner", what: "Responds to immediate safety and urgent repairs." }],
-        fallback: "If a landlord ignores an urgent habitability or safety hazard, contact your local housing or tenant authority right away.",
-        comms: {
-          mode: "neighbor",
-          recipientLabel: "Landlord / Property Manager",
-          situation: "There is an urgent household safety or repair issue at the property that needs immediate attention.",
-          facts: ["I have taken basic safety precautions where safe and documented the issue with photos"],
-          demand: "Please arrange an urgent repair right away and let me know when someone will attend."
-        }
-      },
-      plan_house_safe: {
-        type: "plan",
-        headline: "Send written notice with photos and a fair timeframe.",
-        summary: "For safe-but-disruptive issues, a clear written notice with photos and a reasonable deadline usually gets a repair scheduled.",
-        steps: [
-          { title: "Notify in writing with detail", detail: "Describe the issue clearly, attach photos, and ask for a reasonable repair timeframe.", checklist: ["Send written notice", "Attach clear photos", "Request a confirmation date"] },
-          { title: "Confirm who is responsible", detail: "Renters: usually the landlord. Owners: your contractor, warranty, or home insurance.", checklist: ["Check your lease if renting", "Verify warranty or coverage if owning"] },
-          { title: "Follow up if silent", detail: "If you don't hear back by your timeframe, send a firmer written reminder.", checklist: ["Mark a follow-up date", "Save all replies"] }
-        ],
-        evidence: ["Clear photos", "Written notice", "Lease clause (for renters)"],
-        contacts: [{ who: "Landlord, owner, or contractor", what: "Schedules and completes the repair." }],
-        fallback: "Renters: if a landlord won't act on a required repair, contact your local tenant or housing authority for guidance.",
-        comms: {
-          mode: "neighbor",
-          recipientLabel: "Landlord / Property Manager",
-          situation: "There is a household repair issue that needs attention.",
-          facts: ["I have attached or prepared clear photos describing the problem"],
-          demand: "Please schedule the repair and let me know a convenient date."
-        }
-      },
-      plan_house_dispute: {
-        type: "plan",
-        headline: "Put the facts plainly in writing and propose a fix.",
-        summary: "Disputes with a landlord or neighbor calm down fastest when you stick to dated facts and propose one concrete fix.",
-        steps: [
-          { title: "State the facts plainly", detail: "Describe what happened without accusations or labels.", checklist: ["Write down the key facts", "Stick to dates and specifics", "Avoid blame language"] },
-          { title: "Propose a specific resolution", detail: "Name the practical outcome you're asking for, not just the complaint.", checklist: ["State the exact fix you'd like", "Offer a reasonable timeframe"] },
-          { title: "Keep a written record", detail: "Save the message and any reply in one folder in case you need it later.", checklist: ["Save the message thread", "Keep a brief dated log"] }
-        ],
-        evidence: ["Timeline of events", "Photos or recordings if relevant", "Copy of your written request"],
-        contacts: [{ who: "The landlord or neighbor", what: "The other party involved." }],
-        fallback: "If it's a tenancy dispute that stays unresolved, contact your local tenant or housing authority for guidance.",
-        comms: {
-          mode: "personal",
-          recipientLabel: "[Name]",
-          situation: "I'd like to share a few facts and work out a practical solution to an issue between us.",
-          facts: ["My goal is simply to resolve this fairly and calmly"],
-          demand: "Please let me know if that works for you, or suggest an alternative that would."
-        }
-      }
-    }
   }
 ];
 
@@ -2070,26 +1608,13 @@ function money(n) {
   return "$" + Number(n).toFixed(2) + " " + (CONFIG.currency || "USD");
 }
 
-function readPremiumFlag() {
-  try {
-    return localStorage.getItem(CONFIG.storageKey) === "1" ||
-      localStorage.getItem(CONFIG.storageKey) === "true" ||
-      localStorage.getItem("nm_premium_unlocked") === "1";
-  } catch (e) { return false; }
-}
-function writePremiumFlag(on) {
-  try {
-    if (on) {
-      localStorage.setItem(CONFIG.storageKey, "1");
-      localStorage.setItem("nm_premium_unlocked", "1");
-    } else {
-      localStorage.removeItem(CONFIG.storageKey);
-      localStorage.removeItem("nm_premium_unlocked");
-    }
-  } catch (e) {}
-}
-
-let premiumUnlocked = readPremiumFlag();
+// Premium data is absent from this public bundle. The Worker returns it only
+// after server-side membership verification; the short-lived token stays in memory.
+let premiumUnlocked = false;
+let premiumSessionToken = "";
+let premiumSessionTimer = null;
+let premiumProblems = [];
+let pendingPremiumProblemId = null;
 let lastModalTrigger = null;
 
 const state = {
@@ -2124,7 +1649,7 @@ function esc(s) {
 }
 
 function findProblem(id) {
-  return NEXTMOVE_PROBLEMS.find(p => p.id === id) || null;
+  return [...NEXTMOVE_PROBLEMS, ...premiumProblems].find(p => p.id === id) || null;
 }
 
 function ensureSentenceEnd(s) {
@@ -2191,8 +1716,8 @@ function updateHeaderPremiumUI() {
 
 /* --------------------- Communication builder --------------------- */
 function getGreetingWho() {
-  // For difficult conversations, tailor hint based on who they picked
-  if (state.problem && state.problem.id === "difficult_conversation") {
+  // The optional recipient selector exists only in verified premium journeys.
+  if (state.problem && state.problem.premium) {
     const who = state.answers.who;
     if (who && who.value === "boss") return "Manager's Name";
     if (who && who.value === "friend") return "Friend's Name";
@@ -2323,8 +1848,8 @@ function renderHome(scrollTarget) {
   state.screen = "home";
   updateHeaderPremiumUI();
 
-  const free = NEXTMOVE_PROBLEMS.filter(p => !p.premium);
-  const prem = NEXTMOVE_PROBLEMS.filter(p => p.premium);
+  const free = NEXTMOVE_PROBLEMS;
+  const prem = premiumProblems;
 
   const bannerHTML = state.banner ? `
     <div class="toast-banner fade-in" role="status">
@@ -2336,18 +1861,18 @@ function renderHome(scrollTarget) {
     <div id="premium-journeys" class="section-head">
       <p class="section-eyebrow">NEXTMOVE+ &middot; Unlocked</p>
       <h2>The 5 deeper journeys</h2>
-      <p class="section-sub">Your access is active on this device. Pick any situation below.</p>
+      <p class="section-sub">Your membership has been verified for this session. Pick any situation below.</p>
     </div>
     <div class="problem-grid">${prem.map(problemCardHTML).join("")}</div>
   ` : "";
 
   const bottomCtaHTML = premiumUnlocked ? `
     <div class="free-cta unlocked">
-      <p class="fc-eyebrow">NEXTMOVE+ active</p>
-      <h2>All 8 journeys are unlocked</h2>
-      <p class="fc-sub">You have full access to the 3 free journeys and all 5 NEXTMOVE+ journeys on this device.</p>
+      <p class="fc-eyebrow">NEXTMOVE+ verified</p>
+      <h2>All 8 journeys are available</h2>
+      <p class="fc-sub">Your membership is active for this browser session. Premium journeys are fetched only after verification.</p>
       <div class="hero-actions">
-        <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Lock this device</button>
+        <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Sign out of NEXTMOVE+</button>
       </div>
     </div>
   ` : `
@@ -2632,7 +2157,6 @@ function renderPlan() {
         <button class="pu-opt${state.billing === "yearly" ? " active" : ""}" data-action="pu-toggle" data-plan="yearly" type="button" aria-pressed="${state.billing === "yearly" ? "true" : "false"}">Yearly &middot; ${money(CONFIG.pricing.yearly).replace(" USD", "")}/yr <span class="pu-save">save ~4 months</span></button>
       </div>
       <a class="btn btn-primary btn-block pu-cta" id="puCta" href="${esc(planCheckoutUrl())}" target="_blank" rel="noopener noreferrer">${state.billing === "yearly" ? "Get NEXTMOVE+ &mdash; $79.99/yr" : "Get NEXTMOVE+ &mdash; $9.99/mo"}</a>
-      <p class="pu-demo"><button class="btn btn-ghost btn-sm" data-action="premium-demo" type="button">Explore in demo mode</button></p>
     </div>`;
 
   app.innerHTML = `
@@ -2916,7 +2440,7 @@ function startProblem(id) {
   const p = findProblem(id);
   if (!p) return;
   if (p.premium && !premiumUnlocked) {
-    state.problem = p;
+    pendingPremiumProblemId = p.id;
     openPremium(p);
     return;
   }
@@ -3004,11 +2528,12 @@ function showModal(html, triggerEl) {
 }
 
 function openPremium(problem, triggerEl) {
+  pendingPremiumProblemId = problem && problem.id ? problem.id : null;
   const benefits = [
-    "All 8 interactive journeys — 3 free core journeys plus 5 deeper NEXTMOVE+ journeys (unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems).",
+    "All 5 deeper NEXTMOVE+ journeys, delivered only after membership verification.",
     "All 19 interactive browser guides (printable) + Plan Builder.",
     "New journeys added over time — your membership unlocks them automatically.",
-    "Auto-renews until canceled; cancel anytime via Payhip and keep access through the end of your paid period."
+    "Auto-renews until canceled; cancel anytime via Payhip and keep access through the paid period."
   ];
 
   showModal(`
@@ -3017,7 +2542,7 @@ function openPremium(problem, triggerEl) {
         <p class="section-eyebrow">NEXTMOVE+</p>
         <h2 id="premiumModalTitle">Unlock the harder situations</h2>
         <p class="price-line">${money(CONFIG.pricing.monthly)}/mo &middot; ${money(CONFIG.pricing.yearly)}/yr &middot; Individual playbooks ${money(CONFIG.pricing.extra)} each</p>
-        <p>${problem ? `<strong>${esc(problem.title)}</strong> is part of NEXTMOVE+.` : "Members get every interactive journey, all 19 browser guides and the Plan Builder."}</p>
+        <p>${problem ? `<strong>${esc(problem.title)}</strong> is part of NEXTMOVE+.` : "Members get all 5 deeper journeys, 19 browser guides and the Plan Builder."}</p>
         <ul class="benefit-list">
           ${benefits.map(b => `<li><span class="tick" aria-hidden="true">&#10003;</span><span>${esc(b)}</span></li>`).join("")}
         </ul>
@@ -3026,17 +2551,18 @@ function openPremium(problem, triggerEl) {
           <button class="pu-opt${state.billing === "yearly" ? " active" : ""}" data-action="pu-toggle" data-plan="yearly" type="button" aria-pressed="${state.billing === "yearly" ? "true" : "false"}">Yearly &middot; $79.99/yr <span class="pu-save">save ~4 months</span></button>
         </div>
         <a class="btn btn-primary btn-block" id="modalCheckoutCta" href="${esc(planCheckoutUrl())}" target="_blank" rel="noopener noreferrer">${state.billing === "yearly" ? "Get NEXTMOVE+ &mdash; $79.99/yr" : "Get NEXTMOVE+ &mdash; $9.99/mo"}</a>
-        <div class="close-row" style="justify-content:space-between">
-          <button class="btn btn-ghost btn-sm" data-action="premium-demo" type="button">Explore in demo mode</button>
-          <button class="btn btn-quiet btn-sm" data-action="modal-close" type="button">Close</button>
-        </div>
+        <div class="close-row"><button class="btn btn-quiet btn-sm" data-action="modal-close" type="button">Close</button></div>
         <hr class="modal-divider" />
-        <label class="modal-label" for="accessCode">Already a member? Enter your access code:</label>
-        <input type="text" id="accessCode" placeholder="Access code" autocomplete="off" />
-        <div class="close-row">
-          <button class="btn btn-primary btn-sm" data-action="premium-code" type="button">Unlock with code</button>
+        <p class="member-auth-copy"><strong>Already a member?</strong> Sign in with the email used at Payhip checkout. We will email you a one-time code.</p>
+        <label class="modal-label" for="memberEmail">Member email</label>
+        <input type="email" id="memberEmail" placeholder="you@example.com" autocomplete="email" />
+        <div class="close-row"><button class="btn btn-ghost btn-sm" data-action="request-member-code" type="button">Email me a sign-in code</button></div>
+        <div id="memberCodeStep" hidden>
+          <label class="modal-label" for="memberCode">Six-digit code</label>
+          <input type="text" id="memberCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+          <div class="close-row"><button class="btn btn-primary btn-sm" data-action="verify-member-code" type="button">Verify and unlock</button></div>
         </div>
-        <p id="codeMsg" class="note" role="status"></p>
+        <p id="memberAccessMessage" class="note" role="status" aria-live="polite"></p>
       </div>
     </div>`, triggerEl);
 }
@@ -3046,10 +2572,10 @@ function openAccountModal(triggerEl) {
     <div class="modal-overlay" data-action="modal-overlay">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
         <p class="section-eyebrow">NEXTMOVE+</p>
-        <h2 id="accountModalTitle">NEXTMOVE+ is active on this device</h2>
-        <p>All 8 interactive journeys (3 free + 5 NEXTMOVE+) are unlocked and ready to use.</p>
+        <h2 id="accountModalTitle">NEXTMOVE+ is active for this session</h2>
+        <p>Your membership was verified by the server. Premium journey data is held in memory for this session only.</p>
         <div class="close-row" style="justify-content:space-between">
-          <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Lock this device</button>
+          <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Sign out of NEXTMOVE+</button>
           <button class="btn btn-primary btn-sm" data-action="modal-close" type="button">Done</button>
         </div>
       </div>
@@ -3062,7 +2588,7 @@ function openModal(kind, triggerEl) {
       <div class="modal-overlay" data-action="modal-overlay">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
           <h2 id="privacyModalTitle">Privacy &amp; disclaimer</h2>
-          <p><strong>Boundary between this tool and our store:</strong> This free tool (hosted on GitHub Pages) runs in your browser without analytics, ads, or cookies. Your guided answers and letter drafts stay in memory and are not uploaded. A local browser preference (<code>nm_premium</code> / <code>nm_premium_unlocked</code>) only remembers convenience UI state until you clear site data or click &ldquo;Lock this device&rdquo; &mdash; it is <em>not</em> proof of paid entitlement. Purchases, accounts, and optional storefront analytics happen separately on Payhip (<code>lanterncrumbstudio.com</code>); see our <a href="https://lanterncrumbstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+          <p><strong>Boundary between this tool and our store:</strong> This free tool (hosted on GitHub Pages) runs in your browser without analytics, ads, or cookies. Your guided answers and letter drafts stay in memory and are not uploaded. A local browser preference (<code>nm_premium</code> / <code>nm_premium_unlocked</code>) only remembers convenience UI state until you clear site data or click &ldquo;Sign out of NEXTMOVE+&rdquo; &mdash; it is <em>not</em> proof of paid entitlement. Purchases, accounts, and optional storefront analytics happen separately on Payhip (<code>lanterncrumbstudio.com</code>); see our <a href="https://lanterncrumbstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
           <p><strong>Informational only.</strong> NEXTMOVE provides general guidance and suggested steps. It is not legal, financial, medical, or professional advice. Digital products do not guarantee any outcome. Rules differ by location and situation &mdash; check what applies to you and, where appropriate, consult a qualified professional.</p>
           <p><strong>Messages are templates.</strong> Review and edit them for your situation before sending, and never share sensitive personal or financial details you don't intend to.</p>
           <div class="close-row"><button class="btn btn-primary btn-sm" data-action="modal-close" type="button">Got it</button></div>
@@ -3083,32 +2609,111 @@ function openModal(kind, triggerEl) {
   }
 }
 
-function unlockPremium(pendingId, isDemo) {
-  premiumUnlocked = true;
-  writePremiumFlag(true);
-  clearModal();
-  if (pendingId) {
-    startProblem(pendingId);
+function premiumApiIsConfigured() {
+  return !!CONFIG.premiumApiUrl && !CONFIG.premiumApiUrl.includes("YOUR-WORKER-SUBDOMAIN");
+}
+
+function setMemberAccessMessage(text, kind) {
+  const el = $("#memberAccessMessage");
+  if (!el) return;
+  el.className = "note" + (kind ? " " + kind : "");
+  el.textContent = text;
+}
+
+async function requestMemberCode(trigger) {
+  const email = (($('#memberEmail') || {}).value || '').trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setMemberAccessMessage("Enter the email address used for your NEXTMOVE+ membership.", "err");
     return;
   }
-  if (state.screen === "plan" && state.plan) {
-    state.banner = isDemo
-      ? "Demo mode unlocked — all 8 journeys are now available on the home screen."
-      : "NEXTMOVE+ unlocked — all 8 journeys are now available on the home screen.";
-    renderPlan();
+  if (!premiumApiIsConfigured()) {
+    setMemberAccessMessage("Secure member sign-in is not deployed yet. Deploy the private membership Worker first.", "err");
     return;
   }
-  state.banner = isDemo
-    ? "Demo mode unlocked — all 5 NEXTMOVE+ journeys are now open below."
-    : "NEXTMOVE+ unlocked — all 5 NEXTMOVE+ journeys are now open below.";
-  renderHome("premium-journeys");
+  const button = trigger || modalRoot.querySelector('[data-action="request-member-code"]');
+  if (button) button.disabled = true;
+  setMemberAccessMessage("Checking membership and sending a code if eligible…", "");
+  try {
+    const response = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/auth/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Sign-in is temporarily unavailable. Try again shortly.");
+    const step = $("#memberCodeStep");
+    if (step) step.hidden = false;
+    setMemberAccessMessage(data.message || "If this email has an active NEXTMOVE+ membership, a one-time code has been sent. Check your inbox.", "ok");
+    const code = $("#memberCode");
+    if (code) code.focus();
+  } catch (e) {
+    setMemberAccessMessage(e.message || "Could not send a sign-in code. Please try again.", "err");
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function verifyMemberCode(trigger) {
+  const email = (($('#memberEmail') || {}).value || '').trim().toLowerCase();
+  const code = (($('#memberCode') || {}).value || '').trim();
+  if (!/^\d{6}$/.test(code)) {
+    setMemberAccessMessage("Enter the six-digit code from your email.", "err");
+    return;
+  }
+  if (!premiumApiIsConfigured()) {
+    setMemberAccessMessage("Secure member sign-in is not deployed yet. Deploy the private membership Worker first.", "err");
+    return;
+  }
+  const button = trigger || modalRoot.querySelector('[data-action="verify-member-code"]');
+  if (button) button.disabled = true;
+  setMemberAccessMessage("Verifying membership…", "");
+  try {
+    const response = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/auth/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, code })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.token) throw new Error(data.error || "That code could not be verified. Request a new one and try again.");
+
+    const premiumResponse = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/premium", {
+      headers: { Authorization: "Bearer " + data.token }
+    });
+    const premiumData = await premiumResponse.json().catch(() => ({}));
+    if (!premiumResponse.ok || !Array.isArray(premiumData.problems) || premiumData.problems.length !== 5) {
+      throw new Error(premiumData.error || "Membership was verified, but premium journeys could not be loaded.");
+    }
+
+    premiumSessionToken = data.token;
+    premiumProblems = premiumData.problems;
+    premiumUnlocked = true;
+    if (premiumSessionTimer) clearTimeout(premiumSessionTimer);
+    const sessionMs = Math.max(0, (Number(data.expiresAt || 0) * 1000) - Date.now());
+    if (sessionMs) premiumSessionTimer = setTimeout(lockPremium, sessionMs);
+    const pendingId = pendingPremiumProblemId;
+    pendingPremiumProblemId = null;
+    clearModal();
+    if (pendingId) startProblem(pendingId);
+    else {
+      state.banner = "NEXTMOVE+ membership verified. Premium journeys are available for this session.";
+      renderHome("premium-journeys");
+    }
+  } catch (e) {
+    setMemberAccessMessage(e.message || "Could not verify membership. Please try again.", "err");
+  } finally {
+    if (button) button.disabled = false;
+  }
 }
 
 function lockPremium() {
+  if (premiumSessionTimer) clearTimeout(premiumSessionTimer);
+  premiumSessionTimer = null;
+  premiumSessionToken = "";
+  premiumProblems = [];
   premiumUnlocked = false;
-  writePremiumFlag(false);
+  pendingPremiumProblemId = null;
   clearModal();
-  state.banner = "NEXTMOVE+ locked on this device. Free journeys remain open.";
+  state.banner = "NEXTMOVE+ signed out. Free journeys remain open.";
   if (state.problem && state.problem.premium) {
     state.problem = null;
     state.plan = null;
@@ -3150,9 +2755,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modalRoot.innerHTML.trim() !== "") {
     clearModal();
   }
-  if (e.key === "Enter" && e.target && e.target.id === "accessCode") {
+  if (e.key === "Enter" && e.target && e.target.id === "memberEmail") {
     e.preventDefault();
-    const btn = modalRoot.querySelector('[data-action="premium-code"]');
+    const btn = modalRoot.querySelector('[data-action="request-member-code"]');
+    if (btn) btn.click();
+  }
+  if (e.key === "Enter" && e.target && e.target.id === "memberCode") {
+    e.preventDefault();
+    const btn = modalRoot.querySelector('[data-action="verify-member-code"]');
     if (btn) btn.click();
   }
 });
@@ -3252,27 +2862,12 @@ document.addEventListener("click", (e) => {
     case "modal-overlay":
       if (e.target === t) clearModal();
       break;
-    case "premium-demo": {
-      const pending = (state.problem && state.problem.premium && state.screen === "home") ? state.problem.id : null;
-      unlockPremium(pending, true);
+    case "request-member-code":
+      requestMemberCode(t);
       break;
-    }
-    case "premium-code": {
-      const code = (($("#accessCode") || {}).value || "").trim().toUpperCase();
-      const msg = $("#codeMsg");
-      if (code === CONFIG.premiumAccessCode.toUpperCase()) {
-        if (msg) {
-          msg.className = "note ok";
-          msg.textContent = "Code accepted — unlocking NEXTMOVE+.";
-        }
-        const pending = (state.problem && state.problem.premium && state.screen === "home") ? state.problem.id : null;
-        setTimeout(() => unlockPremium(pending, false), 300);
-      } else if (msg) {
-        msg.className = "note err";
-        msg.textContent = "That code wasn't recognized. Check your welcome email or try 'Explore in demo mode'.";
-      }
+    case "verify-member-code":
+      verifyMemberCode(t);
       break;
-    }
     case "lock-premium":
       lockPremium();
       break;
@@ -3292,6 +2887,6 @@ $("#privacyBtn").addEventListener("click", (e) => openModal("privacy", e.current
 renderHome();
   </script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b40c295a342544',t:'MTc5NzQ5MDc5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b40c295a342544',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</body>
 </html>
