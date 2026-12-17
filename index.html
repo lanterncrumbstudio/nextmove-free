@@ -1114,7 +1114,7 @@ h1, h2, h3, h4 {
       </div>
       <p class="disclaimer">
         NEXTMOVE provides general information and suggested steps only. It is not legal, financial,
-        medical, or professional advice, and does not guarantee any outcome. Check the rules that apply
+        medical, or professional advice. Digital products do not guarantee any outcome. Check the rules that apply
         to your situation and, where appropriate, consult a qualified professional.
       </p>
       <nav class="footer-links" aria-label="Policies and support">
@@ -1366,7 +1366,7 @@ const NEXTMOVE_PROBLEMS = [
         type: "question",
         title: "Why are you requesting a refund?",
         question: "Pick the closest match — it changes what evidence helps most.",
-        placeholder: "e.g. Order #4821 — the ceramic mug arrived with a cracked handle; I have photos of the box and item...",
+        placeholder: "e.g. Order #[0000] (example) — the ceramic mug arrived with a cracked handle; I have photos of the box and item...",
         options: [
           { label: "Arrived damaged or defective", value: "damaged", next: "plan_refund_damaged" },
           { label: "Wrong item or not as described", value: "wrong", next: "plan_refund_wrong" },
@@ -2349,7 +2349,7 @@ function renderHome(scrollTarget) {
     <div class="free-cta">
       <p class="fc-eyebrow">Want the harder situations too?</p>
       <h2>Get the full NEXTMOVE system</h2>
-      <p class="fc-sub">NEXTMOVE+ unlocks 20+ downloadable PDF guides and the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems.</p>
+      <p class="fc-sub">NEXTMOVE+ unlocks 19 interactive browser guides, the Plan Builder, and the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems.</p>
       <button class="btn btn-primary" data-action="go-premium" type="button">See NEXTMOVE+</button>
     </div>
   `;
@@ -2361,7 +2361,7 @@ function renderHome(scrollTarget) {
       <p class="section-eyebrow">Lantern Crumb Studio</p>
       <h1>We make life's complications a little easier.</h1>
       <p class="tagline">NEXTMOVE turns a stressful surprise into a clear, step-by-step plan.</p>
-      <p class="lede">Life throws curveballs &mdash; a lost package, a surprise charge, a hard conversation. Answer a few calm questions and walk away with a checklist and three ready-to-send messages.</p>
+      <p class="lede">Free core tool: missing deliveries, refund requests, and subscription cancellations. Answer a few calm questions and walk away with a checklist and three ready-to-send messages. Deeper topics (including unexpected charges and difficult conversations) are part of NEXTMOVE+.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#situations">Pick a situation</a>
         <button class="btn btn-ghost" data-action="how" type="button">How it works</button>
@@ -2385,7 +2385,7 @@ function renderHome(scrollTarget) {
       <div class="how-card">
         <span class="num">1</span>
         <h3>Pick a situation</h3>
-        <p>Choose what happened &mdash; a missing delivery, a refund, a cancellation, or one of the deeper journeys.</p>
+        <p>Choose one of the 3 free core journeys &mdash; missing delivery, refund request, or subscription cancellation. (Five deeper journeys require NEXTMOVE+.)</p>
       </div>
       <div class="how-card">
         <span class="num">2</span>
@@ -2437,7 +2437,7 @@ function renderHome(scrollTarget) {
       </div>
       <div>
         <h3>We build gentle tools for the moments life gets messy.</h3>
-        <p>Lantern Crumb Studio makes practical, jargon-free helpers for the everyday problems nobody warns you about. No pressure, no fine print &mdash; just a clear path forward when something goes wrong.</p>
+        <p>Lantern Crumb Studio makes practical, jargon-free helpers for the everyday problems nobody warns you about. The 3 core journeys are always free with no account required; optional NEXTMOVE+ adds the deeper journeys and member library with clear terms.</p>
         <ul class="beliefs">
           <li><span class="tk" aria-hidden="true">&#10003;</span><span>Clear is kind. We explain the next step in plain language you can actually use.</span></li>
           <li><span class="tk" aria-hidden="true">&#10003;</span><span>Help should be free at the point of need. The 3 core journeys are always free.</span></li>
@@ -2452,10 +2452,10 @@ function renderHome(scrollTarget) {
     </div>
     <div class="faq">
       <div class="faq-item"><h4>What is Lantern Crumb Studio?</h4><p>A small studio building calm, practical tools that make everyday life easier. NEXTMOVE is our free guide for when something goes wrong.</p></div>
-      <div class="faq-item"><h4>Why is the free tool free?</h4><p>Because help should be free when you need it most. The 3 core journeys are always free; NEXTMOVE+ adds 5 deeper journeys and 20+ downloadable PDF guides.</p></div>
-      <div class="faq-item"><h4>Is this legal or financial advice?</h4><p>No. NEXTMOVE gives general guidance and suggested steps. For anything serious, check with a qualified professional.</p></div>
-      <div class="faq-item"><h4>Do I need an account?</h4><p>No. The free tool works without sign-up, and your answers stay in your browser.</p></div>
-      <div class="faq-item"><h4>What does NEXTMOVE+ add?</h4><p>20+ downloadable PDF guides plus the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems.</p></div>
+      <div class="faq-item"><h4>Why is the free tool free?</h4><p>Because help should be free when you need it most. The 3 core journeys are always free; NEXTMOVE+ adds 5 deeper journeys (unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems), 19 interactive printable browser guides, and the Plan Builder.</p></div>
+      <div class="faq-item"><h4>Is this legal, financial, medical, or professional advice?</h4><p>No. General information only &mdash; not legal, financial, medical, or professional advice. Digital products do not guarantee any outcome. Check the rules that apply to your situation and consult a qualified professional where appropriate.</p></div>
+      <div class="faq-item"><h4>Do I need an account?</h4><p>No. The 3 free core journeys work without sign-up, and your guided answers stay in your browser memory (not uploaded). Purchases and NEXTMOVE+ billing are handled separately on Payhip (<a href="https://lanterncrumbstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>).</p></div>
+      <div class="faq-item"><h4>What does NEXTMOVE+ add?</h4><p>19 interactive printable browser guides (growing over time), the Plan Builder, and the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems.</p></div>
     </div>
 
     ${bottomCtaHTML}
@@ -2609,7 +2609,7 @@ function renderPlan() {
     </div>`).join("");
 
   const teaserHTML = premiumUnlocked ? "" :
-    `<p class="plan-teaser">Free journey &middot; NEXTMOVE+ unlocks 20+ downloadable PDF guides and the 5 deeper journeys.</p>`;
+    `<p class="plan-teaser">Free journey &middot; NEXTMOVE+ unlocks 19 interactive browser guides, the Plan Builder, and the 5 deeper journeys.</p>`;
 
   const upsellHTML = premiumUnlocked ? "" : `
     <div class="premium-upsell">
@@ -2617,7 +2617,7 @@ function renderPlan() {
       <h2>Get the full NEXTMOVE system</h2>
       <p class="pu-sub">You just built a personalized plan and three ready-to-send letters. Go further with everything unlocked.</p>
       <ul class="pu-benefits">
-        <li><span class="tick" aria-hidden="true">&#10003;</span> All 20+ downloadable PDF guides</li>
+        <li><span class="tick" aria-hidden="true">&#10003;</span> All 19 interactive browser guides (printable) + Plan Builder</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> 5 deeper NEXTMOVE+ journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments &amp; household problems</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> New journeys added over time</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> Cancel anytime &mdash; keep what you've downloaded</li>
@@ -3001,9 +3001,9 @@ function showModal(html, triggerEl) {
 function openPremium(problem, triggerEl) {
   const benefits = [
     "All 8 interactive journeys — 3 free core journeys plus 5 deeper NEXTMOVE+ journeys (unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems).",
-    "All 20+ downloadable PDF guides.",
+    "All 19 interactive browser guides (printable) + Plan Builder.",
     "New journeys added over time — your membership unlocks them automatically.",
-    "Cancel anytime; keep what you've downloaded."
+    "Auto-renews until canceled; cancel anytime via Payhip and keep access through the end of your paid period."
   ];
 
   showModal(`
@@ -3057,8 +3057,8 @@ function openModal(kind, triggerEl) {
       <div class="modal-overlay" data-action="modal-overlay">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
           <h2 id="privacyModalTitle">Privacy &amp; disclaimer</h2>
-          <p><strong>Your data stays on your device.</strong> NEXTMOVE runs entirely in your browser. The answers you type and the plans you generate are not uploaded to any server, and this page does not load analytics or trackers.</p>
-          <p><strong>Informational only.</strong> NEXTMOVE provides general guidance and suggested steps. It is not legal, financial, medical, tax, or professional advice, and does not guarantee any outcome. Rules differ by location and situation &mdash; check what applies to you and, where appropriate, consult a qualified professional.</p>
+          <p><strong>Boundary between this tool and our store:</strong> This free tool (hosted on GitHub Pages) runs in your browser without analytics, ads, or cookies. Your guided answers and letter drafts stay in memory and are not uploaded. A local browser preference (<code>nm_premium</code> / <code>nm_premium_unlocked</code>) only remembers convenience UI state until you clear site data or click &ldquo;Lock this device&rdquo; &mdash; it is <em>not</em> proof of paid entitlement. Purchases, accounts, and optional storefront analytics happen separately on Payhip (<code>lanterncrumbstudio.com</code>); see our <a href="https://lanterncrumbstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+          <p><strong>Informational only.</strong> NEXTMOVE provides general guidance and suggested steps. It is not legal, financial, medical, or professional advice. Digital products do not guarantee any outcome. Rules differ by location and situation &mdash; check what applies to you and, where appropriate, consult a qualified professional.</p>
           <p><strong>Messages are templates.</strong> Review and edit them for your situation before sending, and never share sensitive personal or financial details you don't intend to.</p>
           <div class="close-row"><button class="btn btn-primary btn-sm" data-action="modal-close" type="button">Got it</button></div>
         </div>
@@ -3286,6 +3286,6 @@ $("#privacyBtn").addEventListener("click", (e) => openModal("privacy", e.current
 
 renderHome();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b32c4b8a3bb5a7',t:'MTc5NzQ4MTYyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b32c4b8a3bb5a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b3c8b17d56a296',t:'MTc5NzQ4ODAyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b3c8b17d56a296',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
