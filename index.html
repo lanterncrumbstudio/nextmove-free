@@ -2087,147 +2087,7 @@ function renderHome(scrollTarget) {
       <p class="section-sub" style="margin:10px auto 0;">Fictional scenario for illustration only. In the real tool, every step and line is built from <em>your</em> answers.</p>
     </section>
 
-    <script>
-    (function () {
-      var state = { q1: null, q2: null };
-      var q2sets = {
-        seller: {
-          text: "Have you contacted them already?",
-          opts: [["noReply", "Yes — and got no reply"], ["notYet", "Not yet"]]
-        },
-        carrier: {
-          text: "What does tracking say?",
-          opts: [["stuck", "Stuck in transit"], ["delivered", "Says delivered — but nothing arrived"]]
-        }
-      };
-      var results = {
-        "seller|noReply": {
-          path: "Seller → already got no reply",
-          head: "Escalate politely — you already gave the shop a chance.",
-          steps: [
-            "Gather your proof: order #1234, the message you already sent, and a screenshot of the stale tracking.",
-            "Send the follow-up below today — it references your earlier message so nothing gets repeated.",
-            "Wait 2 business days, then ask for a full refund or a replacement — your choice.",
-            "Still no reply? Open a case with your card provider or PayPal (buyer protection)."
-          ],
-          msg: "Hi, I'm following up on order #1234 (placed Nov 30), which still hasn't arrived. I contacted you on Dec 8 but haven't heard back, and tracking hasn't moved in 8 days. Please send a replacement or issue a full refund within 2 business days. Thanks — Sam"
-        },
-        "seller|notYet": {
-          path: "Seller → haven't contacted yet",
-          head: "Start friendly — most missing parcels get solved by one calm message.",
-          steps: [
-            "Double-check your delivery address and the tracking page one last time.",
-            "Send the friendly message below today.",
-            "Give the seller 2-3 business days to respond.",
-            "No reply? The real tool drafts the firmer follow-up too — then you ask for a refund."
-          ],
-          msg: "Hi! My order #1234 (placed Nov 30) hasn't arrived yet and tracking hasn't updated in 8 days. Could you check what's happening and let me know? If it's lost, I'd love a replacement or a refund. Thanks so much — Sam"
-        },
-        "carrier|stuck": {
-          path: "Delivery company → stuck in transit",
-          head: "Open a trace with the carrier — and keep the seller in the loop.",
-          steps: [
-            "Open a missing-parcel trace with the carrier (tracking #8837).",
-            "Tell the seller the same day — sellers own the delivery until it's in your hands.",
-            "Set a 3-day reminder to check both replies.",
-            "Still lost? Ask the seller for a refund or replacement."
-          ],
-          msg: "Hello, my parcel (tracking #8837) has been stuck in transit since Dec 5. Please open a trace and tell me where it is. The seller has also been notified. I'd like an update within 2 business days. Thank you — Sam"
-        },
-        "carrier|delivered": {
-          path: "Delivery company → marked delivered",
-          head: "Move fast on a 'delivered' miss — evidence is everything.",
-          steps: [
-            "Today: check with neighbours and household, and every safe spot around your door.",
-            "Report it to the carrier as misdelivered — within 48 hours is gold.",
-            "Tell the seller the same day so their clock starts too.",
-            "No movement in 3 days? Ask the seller for a refund or a replacement."
-          ],
-          msg: "Hi, tracking #8837 is marked delivered on Dec 10, but nothing arrived at my address. I've checked with my household and neighbours. Please investigate as a misdelivery and share the delivery photo or GPS location within 2 business days. Thanks — Sam"
-        }
-      };
-
-      function $(id) { return document.getElementById(id); }
-      var pathEl = $("demoPath"), q2TextEl = $("demoQ2Text"), q2El = $("demoQ2"),
-          headEl = $("demoHeadline"), stepsEl = $("demoSteps"), msgEl = $("demoMessage");
-
-      function markPicked(container, val) {
-        var btns = container.querySelectorAll(".demo-choice");
-        for (var i = 0; i < btns.length; i++) {
-          if (val && btns[i].getAttribute("data-v") === val) { btns[i].classList.add("on"); }
-          else { btns[i].classList.remove("on"); }
-        }
-      }
-
-      function renderQ2() {
-        var set = q2sets[state.q1];
-        q2El.innerHTML = "";
-        if (!set) { q2TextEl.textContent = "pick question 1 first"; return; }
-        q2TextEl.textContent = set.text;
-        set.opts.forEach(function (o) {
-          var b = document.createElement("button");
-          b.className = "demo-choice";
-          b.type = "button";
-          b.setAttribute("data-v", o[0]);
-          b.textContent = o[1];
-          q2El.appendChild(b);
-        });
-        if (state.q2) { markPicked(q2El, state.q2); }
-      }
-
-      function render() {
-        if (state.q1 && state.q2) {
-          var r = results[state.q1 + "|" + state.q2];
-          pathEl.textContent = r.path;
-          headEl.textContent = r.head;
-          stepsEl.innerHTML = "";
-          r.steps.forEach(function (s) {
-            var li = document.createElement("li");
-            li.textContent = s;
-            stepsEl.appendChild(li);
-          });
-          msgEl.textContent = r.msg;
-        } else if (state.q1) {
-          pathEl.textContent = (state.q1 === "seller" ? "Seller" : "Delivery company") + " → …";
-          headEl.textContent = "Choose an answer above to build the plan.";
-          stepsEl.innerHTML = "";
-          msgEl.textContent = "Pick a path to see the drafted message.";
-        } else {
-          pathEl.textContent = "pick an answer below";
-          headEl.textContent = "Choose an answer above to build the plan.";
-          stepsEl.innerHTML = "";
-          msgEl.textContent = "Pick a path to see the drafted message.";
-        }
-      }
-
-      $("demoQ1").addEventListener("click", function (e) {
-        if (!e.target.classList || !e.target.classList.contains("demo-choice")) { return; }
-        state.q1 = e.target.getAttribute("data-v");
-        state.q2 = null;
-        markPicked($("demoQ1"), state.q1);
-        renderQ2();
-        render();
-      });
-
-      q2El.addEventListener("click", function (e) {
-        if (!e.target.classList || !e.target.classList.contains("demo-choice")) { return; }
-        state.q2 = e.target.getAttribute("data-v");
-        markPicked(q2El, state.q2);
-        render();
-      });
-
-      $("demoReset").addEventListener("click", function () {
-        state.q1 = null;
-        state.q2 = null;
-        markPicked($("demoQ1"), null);
-        renderQ2();
-        render();
-      });
-
-      renderQ2();
-      render();
-    })();
-    </script>
+    
 
     <div class="section-head">
       <p class="section-eyebrow">Who we are</p>
@@ -3197,10 +3057,148 @@ $("#howItWorksBtn").addEventListener("click", (e) => openModal("how", e.currentT
 $("#privacyBtn").addEventListener("click", (e) => openModal("privacy", e.currentTarget));
 
 renderHome();
+
+
+    (function () {
+      var state = { q1: null, q2: null };
+      var q2sets = {
+        seller: {
+          text: "Have you contacted them already?",
+          opts: [["noReply", "Yes — and got no reply"], ["notYet", "Not yet"]]
+        },
+        carrier: {
+          text: "What does tracking say?",
+          opts: [["stuck", "Stuck in transit"], ["delivered", "Says delivered — but nothing arrived"]]
+        }
+      };
+      var results = {
+        "seller|noReply": {
+          path: "Seller → already got no reply",
+          head: "Escalate politely — you already gave the shop a chance.",
+          steps: [
+            "Gather your proof: order #1234, the message you already sent, and a screenshot of the stale tracking.",
+            "Send the follow-up below today — it references your earlier message so nothing gets repeated.",
+            "Wait 2 business days, then ask for a full refund or a replacement — your choice.",
+            "Still no reply? Open a case with your card provider or PayPal (buyer protection)."
+          ],
+          msg: "Hi, I'm following up on order #1234 (placed Nov 30), which still hasn't arrived. I contacted you on Dec 8 but haven't heard back, and tracking hasn't moved in 8 days. Please send a replacement or issue a full refund within 2 business days. Thanks — Sam"
+        },
+        "seller|notYet": {
+          path: "Seller → haven't contacted yet",
+          head: "Start friendly — most missing parcels get solved by one calm message.",
+          steps: [
+            "Double-check your delivery address and the tracking page one last time.",
+            "Send the friendly message below today.",
+            "Give the seller 2-3 business days to respond.",
+            "No reply? The real tool drafts the firmer follow-up too — then you ask for a refund."
+          ],
+          msg: "Hi! My order #1234 (placed Nov 30) hasn't arrived yet and tracking hasn't updated in 8 days. Could you check what's happening and let me know? If it's lost, I'd love a replacement or a refund. Thanks so much — Sam"
+        },
+        "carrier|stuck": {
+          path: "Delivery company → stuck in transit",
+          head: "Open a trace with the carrier — and keep the seller in the loop.",
+          steps: [
+            "Open a missing-parcel trace with the carrier (tracking #8837).",
+            "Tell the seller the same day — sellers own the delivery until it's in your hands.",
+            "Set a 3-day reminder to check both replies.",
+            "Still lost? Ask the seller for a refund or replacement."
+          ],
+          msg: "Hello, my parcel (tracking #8837) has been stuck in transit since Dec 5. Please open a trace and tell me where it is. The seller has also been notified. I'd like an update within 2 business days. Thank you — Sam"
+        },
+        "carrier|delivered": {
+          path: "Delivery company → marked delivered",
+          head: "Move fast on a 'delivered' miss — evidence is everything.",
+          steps: [
+            "Today: check with neighbours and household, and every safe spot around your door.",
+            "Report it to the carrier as misdelivered — within 48 hours is gold.",
+            "Tell the seller the same day so their clock starts too.",
+            "No movement in 3 days? Ask the seller for a refund or a replacement."
+          ],
+          msg: "Hi, tracking #8837 is marked delivered on Dec 10, but nothing arrived at my address. I've checked with my household and neighbours. Please investigate as a misdelivery and share the delivery photo or GPS location within 2 business days. Thanks — Sam"
+        }
+      };
+
+      function $(id) { return document.getElementById(id); }
+      var pathEl = $("demoPath"), q2TextEl = $("demoQ2Text"), q2El = $("demoQ2"),
+          headEl = $("demoHeadline"), stepsEl = $("demoSteps"), msgEl = $("demoMessage");
+
+      function markPicked(container, val) {
+        var btns = container.querySelectorAll(".demo-choice");
+        for (var i = 0; i < btns.length; i++) {
+          if (val && btns[i].getAttribute("data-v") === val) { btns[i].classList.add("on"); }
+          else { btns[i].classList.remove("on"); }
+        }
+      }
+
+      function renderQ2() {
+        var set = q2sets[state.q1];
+        q2El.innerHTML = "";
+        if (!set) { q2TextEl.textContent = "pick question 1 first"; return; }
+        q2TextEl.textContent = set.text;
+        set.opts.forEach(function (o) {
+          var b = document.createElement("button");
+          b.className = "demo-choice";
+          b.type = "button";
+          b.setAttribute("data-v", o[0]);
+          b.textContent = o[1];
+          q2El.appendChild(b);
+        });
+        if (state.q2) { markPicked(q2El, state.q2); }
+      }
+
+      function render() {
+        if (state.q1 && state.q2) {
+          var r = results[state.q1 + "|" + state.q2];
+          pathEl.textContent = r.path;
+          headEl.textContent = r.head;
+          stepsEl.innerHTML = "";
+          r.steps.forEach(function (s) {
+            var li = document.createElement("li");
+            li.textContent = s;
+            stepsEl.appendChild(li);
+          });
+          msgEl.textContent = r.msg;
+        } else if (state.q1) {
+          pathEl.textContent = (state.q1 === "seller" ? "Seller" : "Delivery company") + " → …";
+          headEl.textContent = "Choose an answer above to build the plan.";
+          stepsEl.innerHTML = "";
+          msgEl.textContent = "Pick a path to see the drafted message.";
+        } else {
+          pathEl.textContent = "pick an answer below";
+          headEl.textContent = "Choose an answer above to build the plan.";
+          stepsEl.innerHTML = "";
+          msgEl.textContent = "Pick a path to see the drafted message.";
+        }
+      }
+
+      $("demoQ1").addEventListener("click", function (e) {
+        if (!e.target.classList || !e.target.classList.contains("demo-choice")) { return; }
+        state.q1 = e.target.getAttribute("data-v");
+        state.q2 = null;
+        markPicked($("demoQ1"), state.q1);
+        renderQ2();
+        render();
+      });
+
+      q2El.addEventListener("click", function (e) {
+        if (!e.target.classList || !e.target.classList.contains("demo-choice")) { return; }
+        state.q2 = e.target.getAttribute("data-v");
+        markPicked(q2El, state.q2);
+        render();
+      });
+
+      $("demoReset").addEventListener("click", function () {
+        state.q1 = null;
+        state.q2 = null;
+        markPicked($("demoQ1"), null);
+        renderQ2();
+        render();
+      });
+
+      renderQ2();
+      render();
+    })();
+    
   </script>
-
-
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b62391588edb3d',t:'MTc5NzUxMjcyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b62391588edb3d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b6321e4f71a286',t:'MTc5NzUxMzMxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b6321e4f71a286',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
