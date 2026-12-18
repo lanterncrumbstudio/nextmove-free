@@ -1199,8 +1199,6 @@ const CONFIG = {
   payhipUrl: "https://lanterncrumbstudio.com/b/FDQcb",
   payhipMonthly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=YLBNgLleGK",
   payhipYearly: "https://lanterncrumbstudio.com/order?link=FDQcb&pricing_plan=yZGjQqxNBN",
-  // Replace with the deployed private membership Worker URL before publishing.
-  premiumApiUrl: "https://YOUR-WORKER-SUBDOMAIN.workers.dev",
   currency: "USD",
   pricing: { monthly: 9.99, yearly: 79.99, extra: 7.99 }
 };
@@ -1710,11 +1708,6 @@ for (const problem of NEXTMOVE_PROBLEMS.filter(p => !p.premium)) {
   }
 }
 
-let premiumUnlocked = false;
-let premiumSessionToken = "";
-let premiumSessionTimer = null;
-let premiumProblems = [];
-let pendingPremiumProblemId = null;
 let lastModalTrigger = null;
 
 const state = {
@@ -1749,7 +1742,7 @@ function esc(s) {
 }
 
 function findProblem(id) {
-  return [...NEXTMOVE_PROBLEMS, ...premiumProblems].find(p => p.id === id) || null;
+  return NEXTMOVE_PROBLEMS.find(p => p.id === id) || null;
 }
 
 function ensureSentenceEnd(s) {
@@ -1801,17 +1794,10 @@ function fallbackCopy(text) {
 function updateHeaderPremiumUI() {
   const old = $("#navPremiumBtn");
   if (!old) return;
-  if (premiumUnlocked) {
-    old.className = "nav-status-pill";
-    old.setAttribute("data-action", "open-account");
-    old.innerHTML = `<span class="nav-status-dot" aria-hidden="true"></span>NEXTMOVE+`;
-    old.setAttribute("aria-label", "NEXTMOVE+ unlocked — manage status");
-  } else {
-    old.className = "btn btn-primary btn-sm";
-    old.setAttribute("data-action", "go-premium");
-    old.textContent = "Get NEXTMOVE+";
-    old.removeAttribute("aria-label");
-  }
+  old.className = "btn btn-primary btn-sm";
+  old.setAttribute("data-action", "go-premium");
+  old.textContent = "Get NEXTMOVE+";
+  old.removeAttribute("aria-label");
 }
 
 /* --------------------- Communication builder --------------------- */
@@ -1949,7 +1935,6 @@ function renderHome(scrollTarget) {
   updateHeaderPremiumUI();
 
   const free = NEXTMOVE_PROBLEMS;
-  const prem = premiumProblems;
 
   const bannerHTML = state.banner ? `
     <div class="toast-banner fade-in" role="status">
@@ -1957,25 +1942,9 @@ function renderHome(scrollTarget) {
       <button class="toast-dismiss" type="button" data-action="dismiss-banner" aria-label="Dismiss message">&times;</button>
     </div>` : "";
 
-  const premiumGridHTML = premiumUnlocked ? `
-    <div id="premium-journeys" class="section-head">
-      <p class="section-eyebrow">NEXTMOVE+ &middot; Unlocked</p>
-      <h2>The 5 deeper journeys</h2>
-      <p class="section-sub">Your membership has been verified for this session. Pick any situation below.</p>
-    </div>
-    <div class="problem-grid">${prem.map(problemCardHTML).join("")}</div>
-  ` : "";
+  const premiumGridHTML = "";
 
-  const bottomCtaHTML = premiumUnlocked ? `
-    <div class="free-cta unlocked">
-      <p class="fc-eyebrow">NEXTMOVE+ verified</p>
-      <h2>All 8 journeys are available</h2>
-      <p class="fc-sub">Your membership is active for this browser session. Premium journeys are fetched only after verification.</p>
-      <div class="hero-actions">
-        <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Sign out of NEXTMOVE+</button>
-      </div>
-    </div>
-  ` : `
+  const bottomCtaHTML = `
     <div class="free-cta">
       <p class="fc-eyebrow">Want the harder situations too?</p>
       <h2>Get the full NEXTMOVE system</h2>
@@ -2332,10 +2301,10 @@ function renderPlan() {
       <div class="tl-text">${esc(it.text)}</div>
     </div>`).join("");
 
-  const teaserHTML = premiumUnlocked ? "" :
+  const teaserHTML =
     `<p class="plan-teaser">Free journey &middot; NEXTMOVE+ unlocks 20+ interactive browser guides, the Plan Builder, and the 5 deeper journeys.</p>`;
 
-  const upsellHTML = premiumUnlocked ? "" : `
+  const upsellHTML = `
     <div class="premium-upsell">
       <p class="ps-eyebrow">NEXTMOVE+</p>
       <h2>Get the full NEXTMOVE system</h2>
@@ -2627,8 +2596,7 @@ function downloadSummary() {
 function startProblem(id) {
   const p = findProblem(id);
   if (!p) return;
-  if (p.premium && !premiumUnlocked) {
-    pendingPremiumProblemId = p.id;
+  if (p.premium) {
     openPremium(p);
     return;
   }
@@ -2716,7 +2684,6 @@ function showModal(html, triggerEl) {
 }
 
 function openPremium(problem, triggerEl) {
-  pendingPremiumProblemId = problem && problem.id ? problem.id : null;
   const benefits = [
     "All 5 deeper NEXTMOVE+ journeys, delivered only after membership verification.",
     "All 20+ interactive browser guides (printable) + Plan Builder.",
@@ -2747,21 +2714,6 @@ function openPremium(problem, triggerEl) {
     </div>`, triggerEl);
 }
 
-function openAccountModal(triggerEl) {
-  showModal(`
-    <div class="modal-overlay" data-action="modal-overlay">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
-        <p class="section-eyebrow">NEXTMOVE+</p>
-        <h2 id="accountModalTitle">NEXTMOVE+ is active for this session</h2>
-        <p>Your membership was verified by the server. Premium journey data is held in memory for this session only.</p>
-        <div class="close-row" style="justify-content:space-between">
-          <button class="btn btn-ghost btn-sm" data-action="lock-premium" type="button">Sign out of NEXTMOVE+</button>
-          <button class="btn btn-primary btn-sm" data-action="modal-close" type="button">Done</button>
-        </div>
-      </div>
-    </div>`, triggerEl);
-}
-
 function openModal(kind, triggerEl) {
   if (kind === "privacy") {
     showModal(`
@@ -2787,119 +2739,6 @@ function openModal(kind, triggerEl) {
         </div>
       </div>`, triggerEl);
   }
-}
-
-function premiumApiIsConfigured() {
-  return !!CONFIG.premiumApiUrl && !CONFIG.premiumApiUrl.includes("YOUR-WORKER-SUBDOMAIN");
-}
-
-function setMemberAccessMessage(text, kind) {
-  const el = $("#memberAccessMessage");
-  if (!el) return;
-  el.className = "note" + (kind ? " " + kind : "");
-  el.textContent = text;
-}
-
-async function requestMemberCode(trigger) {
-  const email = (($('#memberEmail') || {}).value || '').trim().toLowerCase();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    setMemberAccessMessage("Enter the email address used for your NEXTMOVE+ membership.", "err");
-    return;
-  }
-  if (!premiumApiIsConfigured()) {
-    setMemberAccessMessage("Secure member sign-in is not deployed yet. Deploy the private membership Worker first.", "err");
-    return;
-  }
-  const button = trigger || modalRoot.querySelector('[data-action="request-member-code"]');
-  if (button) button.disabled = true;
-  setMemberAccessMessage("Checking membership and sending a code if eligible…", "");
-  try {
-    const response = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/auth/request", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email })
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Sign-in is temporarily unavailable. Try again shortly.");
-    const step = $("#memberCodeStep");
-    if (step) step.hidden = false;
-    setMemberAccessMessage(data.message || "If this email has an active NEXTMOVE+ membership, a one-time code has been sent. Check your inbox.", "ok");
-    const code = $("#memberCode");
-    if (code) code.focus();
-  } catch (e) {
-    setMemberAccessMessage(e.message || "Could not send a sign-in code. Please try again.", "err");
-  } finally {
-    if (button) button.disabled = false;
-  }
-}
-
-async function verifyMemberCode(trigger) {
-  const email = (($('#memberEmail') || {}).value || '').trim().toLowerCase();
-  const code = (($('#memberCode') || {}).value || '').trim();
-  if (!/^\d{6}$/.test(code)) {
-    setMemberAccessMessage("Enter the six-digit code from your email.", "err");
-    return;
-  }
-  if (!premiumApiIsConfigured()) {
-    setMemberAccessMessage("Secure member sign-in is not deployed yet. Deploy the private membership Worker first.", "err");
-    return;
-  }
-  const button = trigger || modalRoot.querySelector('[data-action="verify-member-code"]');
-  if (button) button.disabled = true;
-  setMemberAccessMessage("Verifying membership…", "");
-  try {
-    const response = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/auth/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, code })
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.token) throw new Error(data.error || "That code could not be verified. Request a new one and try again.");
-
-    const premiumResponse = await fetch(CONFIG.premiumApiUrl.replace(/\/$/, "") + "/premium", {
-      headers: { Authorization: "Bearer " + data.token }
-    });
-    const premiumData = await premiumResponse.json().catch(() => ({}));
-    if (!premiumResponse.ok || !Array.isArray(premiumData.problems) || premiumData.problems.length !== 5) {
-      throw new Error(premiumData.error || "Membership was verified, but premium journeys could not be loaded.");
-    }
-
-    premiumSessionToken = data.token;
-    premiumProblems = premiumData.problems;
-    premiumUnlocked = true;
-    if (premiumSessionTimer) clearTimeout(premiumSessionTimer);
-    const sessionMs = Math.max(0, (Number(data.expiresAt || 0) * 1000) - Date.now());
-    if (sessionMs) premiumSessionTimer = setTimeout(lockPremium, sessionMs);
-    const pendingId = pendingPremiumProblemId;
-    pendingPremiumProblemId = null;
-    clearModal();
-    if (pendingId) startProblem(pendingId);
-    else {
-      state.banner = "NEXTMOVE+ membership verified. Premium journeys are available for this session.";
-      renderHome("premium-journeys");
-    }
-  } catch (e) {
-    setMemberAccessMessage(e.message || "Could not verify membership. Please try again.", "err");
-  } finally {
-    if (button) button.disabled = false;
-  }
-}
-
-function lockPremium() {
-  if (premiumSessionTimer) clearTimeout(premiumSessionTimer);
-  premiumSessionTimer = null;
-  premiumSessionToken = "";
-  premiumProblems = [];
-  premiumUnlocked = false;
-  pendingPremiumProblemId = null;
-  clearModal();
-  state.banner = "NEXTMOVE+ signed out. Free journeys remain open.";
-  if (state.problem && state.problem.premium) {
-    state.problem = null;
-    state.plan = null;
-    state.path = [];
-  }
-  renderHome();
 }
 
 /* --------------------------- Event wiring --------------------------- */
@@ -2934,16 +2773,6 @@ document.addEventListener("change", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && modalRoot.innerHTML.trim() !== "") {
     clearModal();
-  }
-  if (e.key === "Enter" && e.target && e.target.id === "memberEmail") {
-    e.preventDefault();
-    const btn = modalRoot.querySelector('[data-action="request-member-code"]');
-    if (btn) btn.click();
-  }
-  if (e.key === "Enter" && e.target && e.target.id === "memberCode") {
-    e.preventDefault();
-    const btn = modalRoot.querySelector('[data-action="verify-member-code"]');
-    if (btn) btn.click();
   }
 });
 
@@ -3031,9 +2860,6 @@ document.addEventListener("click", (e) => {
     case "go-premium":
       openPremium(null, t);
       break;
-    case "open-account":
-      openAccountModal(t);
-      break;
     case "pu-toggle":
       state.billing = t.dataset.plan === "yearly" ? "yearly" : "monthly";
       syncBillingUI();
@@ -3043,15 +2869,6 @@ document.addEventListener("click", (e) => {
       break;
     case "modal-overlay":
       if (e.target === t) clearModal();
-      break;
-    case "request-member-code":
-      requestMemberCode(t);
-      break;
-    case "verify-member-code":
-      verifyMemberCode(t);
-      break;
-    case "lock-premium":
-      lockPremium();
       break;
   }
 });
