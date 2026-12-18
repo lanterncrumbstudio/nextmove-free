@@ -1151,7 +1151,7 @@ h1, h2, h3, h4 {
    ---------------------------------------------------------------------
    NOTE: Monthly & Yearly Payhip checkout links are set below.
    payhipUrl points to the live NEXTMOVE product page.
-   Individual $4.99 playbook links (for reference):
+   Individual $7.99 playbook links (for reference):
      Workplace Pay & Payroll:     https://lanterncrumbstudio.com/b/ck5Ha
      Insurance Claim Preparation: https://lanterncrumbstudio.com/b/qQW0c
      Travel Disruption:           https://lanterncrumbstudio.com/b/6fJIG
@@ -1169,7 +1169,7 @@ const CONFIG = {
   // Replace with the deployed private membership Worker URL before publishing.
   premiumApiUrl: "https://YOUR-WORKER-SUBDOMAIN.workers.dev",
   currency: "USD",
-  pricing: { monthly: 9.99, yearly: 79.99, extra: 4.99 }
+  pricing: { monthly: 9.99, yearly: 79.99, extra: 7.99 }
 };
 
 /* =====================================================================
@@ -1946,7 +1946,7 @@ function renderHome(scrollTarget) {
     <div class="free-cta">
       <p class="fc-eyebrow">Want the harder situations too?</p>
       <h2>Get the full NEXTMOVE system</h2>
-      <p class="fc-sub">NEXTMOVE+ unlocks the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; plus 19 interactive printable browser guides and the Plan Builder, all under one clear membership.</p>
+      <p class="fc-sub">NEXTMOVE+ unlocks the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; plus 20+ interactive printable browser guides and the Plan Builder, all under one clear membership.</p>
       <button class="btn btn-primary" data-action="go-premium" type="button">See NEXTMOVE+</button>
     </div>
   `;
@@ -2050,10 +2050,10 @@ function renderHome(scrollTarget) {
     </div>
     <div class="faq">
       <div class="faq-item"><h4>What is Lantern Crumb Studio?</h4><p>A small, independent studio building calm, practical tools that make everyday life easier. We focus on the moments nobody warns you about &mdash; when a delivery, refund, or subscription goes sideways &mdash; and turn "what do I even do?" into a clear next move. NEXTMOVE is our free guide for when something goes wrong.</p></div>
-      <div class="faq-item"><h4>Why is the free tool free?</h4><p>Because help should be free when you need it most &mdash; no paywall between you and your next move. The 3 core journeys (missing delivery, refund request, subscription cancellation) are always free with no account required. NEXTMOVE+ adds the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; plus 19 interactive printable browser guides and the Plan Builder.</p></div>
+      <div class="faq-item"><h4>Why is the free tool free?</h4><p>Because help should be free when you need it most &mdash; no paywall between you and your next move. The 3 core journeys (missing delivery, refund request, subscription cancellation) are always free with no account required. NEXTMOVE+ adds the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; plus 20+ interactive printable browser guides and the Plan Builder.</p></div>
       <div class="faq-item"><h4>Is this legal, financial, medical, or professional advice?</h4><p>No. Everything here is general information only &mdash; not legal, financial, medical, or professional advice. Digital products do not guarantee any outcome. Rules vary by place and situation, so check what applies to you and consult a qualified professional when it matters.</p></div>
       <div class="faq-item"><h4>Do I need an account?</h4><p>No account needed for the 3 free core journeys &mdash; just pick a situation and start answering. Your guided answers stay in your browser memory (they are not uploaded to us). Purchases and NEXTMOVE+ billing are handled separately on Payhip (<a href="https://lanterncrumbstudio.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>).</p></div>
-      <div class="faq-item"><h4>What does NEXTMOVE+ add?</h4><p>Everything NEXTMOVE+ adds, in one membership: the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; 19 interactive printable browser guides (growing over time), and the Plan Builder for building your own step-by-step plan.</p></div>
+      <div class="faq-item"><h4>What does NEXTMOVE+ add?</h4><p>Everything NEXTMOVE+ adds, in one membership: the 5 deeper journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments, and household problems &mdash; 20+ interactive printable browser guides (growing over time), and the Plan Builder for building your own step-by-step plan.</p></div>
     </div>
 
     ${bottomCtaHTML}
@@ -2259,7 +2259,7 @@ function renderPlan() {
     </div>`).join("");
 
   const teaserHTML = premiumUnlocked ? "" :
-    `<p class="plan-teaser">Free journey &middot; NEXTMOVE+ unlocks 19 interactive browser guides, the Plan Builder, and the 5 deeper journeys.</p>`;
+    `<p class="plan-teaser">Free journey &middot; NEXTMOVE+ unlocks 20+ interactive browser guides, the Plan Builder, and the 5 deeper journeys.</p>`;
 
   const upsellHTML = premiumUnlocked ? "" : `
     <div class="premium-upsell">
@@ -2267,7 +2267,7 @@ function renderPlan() {
       <h2>Get the full NEXTMOVE system</h2>
       <p class="pu-sub">You just built a personalized plan and three ready-to-send letters. Go further with everything unlocked.</p>
       <ul class="pu-benefits">
-        <li><span class="tick" aria-hidden="true">&#10003;</span> All 19 interactive browser guides (printable) + Plan Builder</li>
+        <li><span class="tick" aria-hidden="true">&#10003;</span> All 20+ interactive browser guides (printable) + Plan Builder</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> 5 deeper NEXTMOVE+ journeys &mdash; unexpected charges, difficult conversations, unresponsive companies, missed appointments &amp; household problems</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> New journeys added over time</li>
         <li><span class="tick" aria-hidden="true">&#10003;</span> Cancel anytime &mdash; keep what you've downloaded</li>
@@ -2645,7 +2645,7 @@ function openPremium(problem, triggerEl) {
   pendingPremiumProblemId = problem && problem.id ? problem.id : null;
   const benefits = [
     "All 5 deeper NEXTMOVE+ journeys, delivered only after membership verification.",
-    "All 19 interactive browser guides (printable) + Plan Builder.",
+    "All 20+ interactive browser guides (printable) + Plan Builder.",
     "New journeys added over time — your membership unlocks them automatically.",
     "Auto-renews until canceled; cancel anytime via Payhip and keep access through the paid period."
   ];
@@ -2656,7 +2656,7 @@ function openPremium(problem, triggerEl) {
         <p class="section-eyebrow">NEXTMOVE+</p>
         <h2 id="premiumModalTitle">Unlock the harder situations</h2>
         <p class="price-line">${money(CONFIG.pricing.monthly)}/mo &middot; ${money(CONFIG.pricing.yearly)}/yr &middot; Individual playbooks ${money(CONFIG.pricing.extra)} each</p>
-        <p>${problem ? `<strong>${esc(problem.title)}</strong> is part of NEXTMOVE+.` : "Members get all 5 deeper journeys, 19 browser guides and the Plan Builder."}</p>
+        <p>${problem ? `<strong>${esc(problem.title)}</strong> is part of NEXTMOVE+.` : "Members get all 5 deeper journeys, 20+ browser guides and the Plan Builder."}</p>
         <ul class="benefit-list">
           ${benefits.map(b => `<li><span class="tick" aria-hidden="true">&#10003;</span><span>${esc(b)}</span></li>`).join("")}
         </ul>
@@ -2998,5 +2998,5 @@ renderHome();
 
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b62391588edb3d',t:'MTc5NzUxMjcyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b62391588edb3d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b6321e4f71a286',t:'MTc5NzUxMzMxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b6321e4f71a286',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bb3a806f25d866',t:'MTc5NzU2NjA5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bb3a806f25d866',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
